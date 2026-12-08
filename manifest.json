@@ -1,12 +1,12 @@
 {
- "name": "반짝 놀이터",
- "short_name": "반짝 놀이터",
+ "name": "정원이의 꽃정원 놀이터",
+ "short_name": "정원이 놀이터",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#2fb4f0",
- "theme_color": "#2fb4f0",
+ "background_color": "#6cc957",
+ "theme_color": "#6cc957",
  "lang": "ko",
  "icons": [
   {

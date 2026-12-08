@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>반짝 놀이터</title>
-<meta name="claude:search" content="어린이를 위한 놀이 학습 앱입니다. 고양이, 강아지, 토끼와 함께 세기, 더하기, 빼기, 곱하기, 나누기, 두 자리 셈을 풀고, 공을 떨어뜨려 중력을 보고, 수레를 밀어 힘과 무게와 시간(F=ma)을 실험하고, 동물 도장과 색 붓으로 그림을 그리고, 4×4부터 9×9까지 크기와 난이도를 고르는 스도쿠를 풉니다. 하늘색 바탕에 크고 둥근 버튼으로 꾸민 유아용 교육 게임입니다.">
-<meta name="theme-color" content="#2fb4f0">
+<title>정원이의 꽃정원 놀이터</title>
+<meta name="claude:search" content="정원이를 위한 꽃정원 놀이 학습 앱입니다. 고양이 티미, 강아지 복돌이, 토끼 토순이, 다람쥐 램지와 함께 세기, 더하기, 빼기, 곱하기, 나누기, 두 자리 셈을 풀고, 공을 떨어뜨려 중력을 보고, 수레를 밀어 힘과 무게와 시간(F=ma)을 실험하고, 동물 도장과 색 붓으로 그림을 그리고, 4×4부터 9×9까지 크기와 난이도를 고르는 스도쿠를 풉니다. 알록달록한 꽃정원 바탕에 크고 둥근 버튼으로 꾸민 유아용 교육 게임입니다.">
+<meta name="theme-color" content="#6cc957">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="정원이 놀이터">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 다정하고 신나는 유아용 놀이방, 짧은 말과 큰 글씨
-   IDEA: 고양이·강아지·토끼 친구들이 사는 장난감 상자
+   IDEA: 정원이의 꽃정원. 티미·복돌이·토순이·램지가 사는 곳
    PICTURE: 각 놀이가 곧 그림: 동물 무더기, 튀는 공, 수레 경주, 그림판
-   COLOUR and TYPE: 하늘색 바탕, 해바라기 노랑, 딸기 분홍 포인트 / Jua 둥근 글씨
+   COLOUR and TYPE: 풀빛 꽃밭 바탕, 해바라기 노랑, 딸기 분홍 포인트 / Jua 둥근 글씨
    LAYOUT: 위에 머리줄(뒤로, 제목, 별), 아래는 화면 가득 놀이 */
-:root{color-scheme:light dark;--bg:light-dark(#2fb4f0,#123a5c);--sun:#ffd23f;--pink:#ff5fa2;--ink:#20304a;--card:light-dark(#fffdf6,#fff8e6);--grass:#5cc96b}
+:root{color-scheme:light dark;--bg:light-dark(#6cc957,#24553a);--sun:#ffd23f;--pink:#ff5fa2;--ink:#20304a;--card:light-dark(#fffdf6,#fff8e6);--grass:#5cc96b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{margin:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22200%22%20height%3D%22200%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2258%22%20rx%3D%229%22%20ry%3D%224%22%20fill%3D%22%233fae4f%22%20transform%3D%22rotate%28-30%2040%2058%29%22/%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%2230%22%20rx%3D%229%22%20ry%3D%224%22%20fill%3D%22%233fae4f%22%20transform%3D%22rotate%2825%20150%2030%29%22/%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%22150%22%20rx%3D%229%22%20ry%3D%224%22%20fill%3D%22%233fae4f%22%20transform%3D%22rotate%28-20%20100%20150%29%22/%3E%3Cellipse%20cx%3D%22178%22%20cy%3D%22128%22%20rx%3D%229%22%20ry%3D%224%22%20fill%3D%22%233fae4f%22%20transform%3D%22rotate%2840%20178%20128%29%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%22170%22%20rx%3D%229%22%20ry%3D%224%22%20fill%3D%22%233fae4f%22%20transform%3D%22rotate%2810%2020%20170%29%22/%3E%3Cg%20transform%3D%22translate%2830%2040%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-9%22%20r%3D%229%22%20fill%3D%22%23ff6fa8%22/%3E%3Ccircle%20cx%3D%228.549999999999999%22%20cy%3D%22-2.6999999999999997%22%20r%3D%229%22%20fill%3D%22%23ff6fa8%22/%3E%3Ccircle%20cx%3D%225.3999999999999995%22%20cy%3D%227.2%22%20r%3D%229%22%20fill%3D%22%23ff6fa8%22/%3E%3Ccircle%20cx%3D%22-5.3999999999999995%22%20cy%3D%227.2%22%20r%3D%229%22%20fill%3D%22%23ff6fa8%22/%3E%3Ccircle%20cx%3D%22-8.549999999999999%22%20cy%3D%22-2.6999999999999997%22%20r%3D%229%22%20fill%3D%22%23ff6fa8%22/%3E%3Ccircle%20r%3D%225.8500000000000005%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28140%2020%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-8%22%20r%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Ccircle%20cx%3D%227.6%22%20cy%3D%22-2.4%22%20r%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Ccircle%20cx%3D%224.8%22%20cy%3D%226.4%22%20r%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Ccircle%20cx%3D%22-4.8%22%20cy%3D%226.4%22%20r%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Ccircle%20cx%3D%22-7.6%22%20cy%3D%22-2.4%22%20r%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2895%2095%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-10%22%20r%3D%2210%22%20fill%3D%22%23ff8a3d%22/%3E%3Ccircle%20cx%3D%229.5%22%20cy%3D%22-3.0%22%20r%3D%2210%22%20fill%3D%22%23ff8a3d%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%228.0%22%20r%3D%2210%22%20fill%3D%22%23ff8a3d%22/%3E%3Ccircle%20cx%3D%22-6.0%22%20cy%3D%228.0%22%20r%3D%2210%22%20fill%3D%22%23ff8a3d%22/%3E%3Ccircle%20cx%3D%22-9.5%22%20cy%3D%22-3.0%22%20r%3D%2210%22%20fill%3D%22%23ff8a3d%22/%3E%3Ccircle%20r%3D%226.5%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28170%20120%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-9%22%20r%3D%229%22%20fill%3D%22%23b48cff%22/%3E%3Ccircle%20cx%3D%228.549999999999999%22%20cy%3D%22-2.6999999999999997%22%20r%3D%229%22%20fill%3D%22%23b48cff%22/%3E%3Ccircle%20cx%3D%225.3999999999999995%22%20cy%3D%227.2%22%20r%3D%229%22%20fill%3D%22%23b48cff%22/%3E%3Ccircle%20cx%3D%22-5.3999999999999995%22%20cy%3D%227.2%22%20r%3D%229%22%20fill%3D%22%23b48cff%22/%3E%3Ccircle%20cx%3D%22-8.549999999999999%22%20cy%3D%22-2.6999999999999997%22%20r%3D%229%22%20fill%3D%22%23b48cff%22/%3E%3Ccircle%20r%3D%225.8500000000000005%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2830%20150%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-8%22%20r%3D%228%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20cx%3D%227.6%22%20cy%3D%22-2.4%22%20r%3D%228%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20cx%3D%224.8%22%20cy%3D%226.4%22%20r%3D%228%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20cx%3D%22-4.8%22%20cy%3D%226.4%22%20r%3D%228%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20cx%3D%22-7.6%22%20cy%3D%22-2.4%22%20r%3D%228%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20r%3D%225.2%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28110%20170%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-9%22%20r%3D%229%22%20fill%3D%22%23ff4d6d%22/%3E%3Ccircle%20cx%3D%228.549999999999999%22%20cy%3D%22-2.6999999999999997%22%20r%3D%229%22%20fill%3D%22%23ff4d6d%22/%3E%3Ccircle%20cx%3D%225.3999999999999995%22%20cy%3D%227.2%22%20r%3D%229%22%20fill%3D%22%23ff4d6d%22/%3E%3Ccircle%20cx%3D%22-5.3999999999999995%22%20cy%3D%227.2%22%20r%3D%229%22%20fill%3D%22%23ff4d6d%22/%3E%3Ccircle%20cx%3D%22-8.549999999999999%22%20cy%3D%22-2.6999999999999997%22%20r%3D%229%22%20fill%3D%22%23ff4d6d%22/%3E%3Ccircle%20r%3D%225.8500000000000005%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2865%2010%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-6%22%20r%3D%226%22%20fill%3D%22%237fd3ff%22/%3E%3Ccircle%20cx%3D%225.699999999999999%22%20cy%3D%22-1.7999999999999998%22%20r%3D%226%22%20fill%3D%22%237fd3ff%22/%3E%3Ccircle%20cx%3D%223.5999999999999996%22%20cy%3D%224.800000000000001%22%20r%3D%226%22%20fill%3D%22%237fd3ff%22/%3E%3Ccircle%20cx%3D%22-3.5999999999999996%22%20cy%3D%224.800000000000001%22%20r%3D%226%22%20fill%3D%22%237fd3ff%22/%3E%3Ccircle%20cx%3D%22-5.699999999999999%22%20cy%3D%22-1.7999999999999998%22%20r%3D%226%22%20fill%3D%22%237fd3ff%22/%3E%3Ccircle%20r%3D%223.9000000000000004%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28175%20185%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-6%22%20r%3D%226%22%20fill%3D%22%23ffffff%22/%3E%3Ccircle%20cx%3D%225.699999999999999%22%20cy%3D%22-1.7999999999999998%22%20r%3D%226%22%20fill%3D%22%23ffffff%22/%3E%3Ccircle%20cx%3D%223.5999999999999996%22%20cy%3D%224.800000000000001%22%20r%3D%226%22%20fill%3D%22%23ffffff%22/%3E%3Ccircle%20cx%3D%22-3.5999999999999996%22%20cy%3D%224.800000000000001%22%20r%3D%226%22%20fill%3D%22%23ffffff%22/%3E%3Ccircle%20cx%3D%22-5.699999999999999%22%20cy%3D%22-1.7999999999999998%22%20r%3D%226%22%20fill%3D%22%23ffffff%22/%3E%3Ccircle%20r%3D%223.9000000000000004%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%3C/svg%3E") 0 0/200px 200px,linear-gradient(light-dark(#8fd9ff,#1d3a5c) 0,light-dark(#bdeaff,#2a4d6a) 70px,light-dark(#7fd36a,#2e6b45) 110px,var(--bg) 100%);background-attachment:fixed;color:var(--ink);font:18px/1.4 Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .app{height:100dvh;display:flex;flex-direction:column}
@@ -34,8 +35,8 @@ main{flex:1;position:relative;overflow:hidden}
 .view{position:absolute;inset:0;display:none;flex-direction:column}
 .view.on{display:flex}
 #home{overflow-y:auto;padding:4px 16px 24px;gap:14px}
-.hello{color:#fff;font-size:22px;margin:0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.hello svg{width:54px;height:54px;flex:none}
+.hello{color:var(--ink);background:var(--card);border-radius:24px;padding:8px 14px;box-shadow:0 5px 0 rgba(0,0,0,.14);font-size:22px;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hello svg{width:54px;height:54px;flex:none}.pals{display:flex;gap:4px;flex-wrap:wrap}.pal{display:flex;flex-direction:column;align-items:center;font-size:14px;color:#5a6a84}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
 .tile{background:var(--card);border-radius:28px;padding:12px 12px 16px;box-shadow:0 7px 0 rgba(0,0,0,.16);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s}
 .tile:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.16)}
@@ -43,11 +44,11 @@ main{flex:1;position:relative;overflow:hidden}
 .tile b{font-weight:400;font-size:28px}
 .tile small{font-size:17px;color:#5a6a84}
 .t1 b{color:#e0457f}.t2 b{color:#1a8fd0}.t3 b{color:#d98a00}.t4 b{color:#3a9b4a}
-.note{color:#eaf8ff;font-size:14px;text-align:center;margin:6px 0 0}
+.note{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);font-size:14px;text-align:center;margin:6px 0 0}
 #math,#ball,#draw,#force{padding:0 14px 14px;gap:10px}
 #force{overflow-y:auto}
 .seg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.seg button{background:rgba(255,255,255,.35);color:#fff;border-radius:22px;padding:6px 14px;min-height:46px;font-size:19px}
+.seg button{background:rgba(255,255,255,.78);color:var(--ink);border-radius:22px;padding:6px 14px;min-height:46px;font-size:19px}
 .seg button.sel{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .board{flex:1;background:var(--card);border-radius:28px;box-shadow:0 7px 0 rgba(0,0,0,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:8px;overflow:hidden}
 .q{font-size:clamp(22px,6vw,34px);text-align:center;text-wrap:balance}
@@ -76,7 +77,7 @@ main{flex:1;position:relative;overflow:hidden}
 .cheer{min-height:36px;font-size:24px;color:var(--pink);display:flex;align-items:center;gap:6px}
 .cheer svg{width:36px;height:36px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
-.lbl{color:#fff;font-size:17px}
+.lbl{color:#fff;font-size:17px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .chip{background:var(--card);border-radius:20px;min-height:50px;padding:5px 13px;display:flex;align-items:center;gap:6px;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.16)}
 .chip small{font-size:14px;color:#5a6a84}
 .chip.sel{background:var(--sun)}
@@ -116,7 +117,7 @@ main{flex:1;position:relative;overflow:hidden}
 .pad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
 .pad button{width:54px;height:58px;border-radius:16px;background:var(--card);font-size:30px;box-shadow:0 4px 0 rgba(0,0,0,.16)}
 .pad button.wide{width:auto;padding:0 14px;font-size:19px}
-.smsg{min-height:28px;color:#fff;font-size:20px;text-align:center;display:flex;align-items:center;gap:6px;justify-content:center}
+.smsg{min-height:28px;color:var(--ink);background:var(--card);border-radius:16px;padding:4px 12px;font-size:20px;text-align:center;display:flex;align-items:center;gap:6px;justify-content:center}
 .smsg svg{width:34px;height:34px}
 @media (max-height:700px){.tile svg{height:90px}.explain{font-size:15px;padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -130,12 +131,12 @@ main{flex:1;position:relative;overflow:hidden}
 <div class="app">
  <header>
   <button class="back" id="back" hidden aria-label="처음으로"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" stroke="#20304a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <h1 id="title">반짝 놀이터</h1>
+  <h1 id="title">정원이의 놀이터</h1>
   <div class="stars" aria-label="모은 별"><svg width="34" height="34"><use href="#star"/></svg><span id="starN">0</span></div>
  </header>
  <main>
   <section class="view on" id="home">
-   <p class="hello"><svg><use href="#cat"/></svg><svg><use href="#dog"/></svg><svg><use href="#bunny"/></svg>오늘은 무엇을 하고 놀까?</p>
+   <div class="hello"><span>정원아, 오늘은 무엇을 하고 놀까?</span><span class="pals"><span class="pal"><svg><use href="#cat"/></svg>티미</span><span class="pal"><svg><use href="#dog"/></svg>복돌이</span><span class="pal"><svg><use href="#bunny"/></svg>토순이</span><span class="pal"><svg><use href="#squirrel"/></svg>램지</span></span></div>
    <div class="tiles">
     <button class="tile t1" data-go="math">
      <svg viewBox="0 0 220 120"><rect x="10" y="92" width="200" height="22" rx="11" fill="#ffe7f1"/><use href="#cat" x="20" y="30" width="64" height="64"/><use href="#dog" x="78" y="22" width="64" height="64"/><use href="#bunny" x="136" y="30" width="64" height="64"/><circle cx="110" cy="14" r="13" fill="#ff5fa2"/><text x="110" y="20" text-anchor="middle" font-size="18" fill="#fff" font-family="Jua">×÷</text></svg>
@@ -203,7 +204,8 @@ const A={
  cat:'<path d="M12 30L10 6l16 12z" fill="#ff9f43"/><path d="M52 30l2-24-16 12z" fill="#ff9f43"/><path d="M14 22l-1-10 8 7z" fill="#ffd1e3"/><path d="M50 22l1-10-8 7z" fill="#ffd1e3"/><ellipse cx="32" cy="36" rx="23" ry="21" fill="#ffb347"/><path d="M24 17c2 5 2 8 0 11M32 15v10M40 17c-2 5-2 8 0 11" stroke="#f08a24" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="23" cy="36" rx="3.2" ry="4.2" fill="#20304a"/><ellipse cx="41" cy="36" rx="3.2" ry="4.2" fill="#20304a"/><circle cx="24" cy="34.5" r="1.2" fill="#fff"/><circle cx="42" cy="34.5" r="1.2" fill="#fff"/><path d="M29 43h6l-3 3z" fill="#ff6f91"/><path d="M32 46c-2 3-5 3-6 1M32 46c2 3 5 3 6 1" stroke="#20304a" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M4 40l13 2M4 47l13-1M60 40l-13 2M60 47l-13-1" stroke="#7a5230" stroke-width="1.5" stroke-linecap="round"/><circle cx="17" cy="45" r="3" fill="#ff9cb6" opacity=".6"/><circle cx="47" cy="45" r="3" fill="#ff9cb6" opacity=".6"/>',
  dog:'<ellipse cx="32" cy="35" rx="22" ry="21" fill="#e0a96d"/><path d="M12 16c-8 4-9 20-4 26 4 4 8-4 9-10z" fill="#8a5a33"/><path d="M52 16c8 4 9 20 4 26-4 4-8-4-9-10z" fill="#8a5a33"/><ellipse cx="32" cy="45" rx="12" ry="9" fill="#fff1dc"/><ellipse cx="24" cy="33" rx="3.2" ry="4" fill="#20304a"/><ellipse cx="40" cy="33" rx="3.2" ry="4" fill="#20304a"/><circle cx="25" cy="31.5" r="1.2" fill="#fff"/><circle cx="41" cy="31.5" r="1.2" fill="#fff"/><ellipse cx="32" cy="41" rx="4.5" ry="3.2" fill="#20304a"/><path d="M32 44v3c-2 3-5 2-6 0M32 47c2 3 5 2 6 0" stroke="#20304a" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M30 50q2 6 4 0z" fill="#ff6f91"/><circle cx="18" cy="43" r="3" fill="#ff9cb6" opacity=".55"/><circle cx="46" cy="43" r="3" fill="#ff9cb6" opacity=".55"/>',
  bunny:'<ellipse cx="22" cy="16" rx="6.5" ry="16" fill="#fff" stroke="#c9cbd6" stroke-width="2"/><ellipse cx="42" cy="16" rx="6.5" ry="16" fill="#fff" stroke="#c9cbd6" stroke-width="2"/><ellipse cx="22" cy="17" rx="3" ry="11" fill="#ffc4da"/><ellipse cx="42" cy="17" rx="3" ry="11" fill="#ffc4da"/><ellipse cx="32" cy="41" rx="21" ry="18" fill="#fff" stroke="#c9cbd6" stroke-width="2"/><ellipse cx="24" cy="39" rx="3" ry="3.8" fill="#20304a"/><ellipse cx="40" cy="39" rx="3" ry="3.8" fill="#20304a"/><circle cx="25" cy="37.5" r="1.1" fill="#fff"/><circle cx="41" cy="37.5" r="1.1" fill="#fff"/><path d="M29.5 45h5l-2.5 2.5z" fill="#ff6f91"/><path d="M32 47.5c-1.5 2.5-4 2.5-5 1M32 47.5c1.5 2.5 4 2.5 5 1" stroke="#20304a" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="18" cy="47" r="3.2" fill="#ff9cb6" opacity=".6"/><circle cx="46" cy="47" r="3.2" fill="#ff9cb6" opacity=".6"/>'};
-const AN={cat:'고양이',dog:'강아지',bunny:'토끼'},KS=Object.keys(A);
+A.squirrel='<path d="M44 58c14-2 20-14 16-28-3-11-14-14-20-8 8 2 11 9 8 16-2 6-7 9-12 10z" fill="#b8682e"/><path d="M50 30c4 2 6 7 4 12" stroke="#e8a565" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="17" cy="20" r="7" fill="#c97a3a"/><circle cx="41" cy="20" r="7" fill="#c97a3a"/><path d="M14 13l1-7 5 6zM44 13l-1-7-5 6z" fill="#8a4a1e"/><circle cx="17" cy="21" r="3.5" fill="#ffc4a0"/><circle cx="41" cy="21" r="3.5" fill="#ffc4a0"/><ellipse cx="29" cy="38" rx="20" ry="19" fill="#d98c4a"/><ellipse cx="29" cy="46" rx="12" ry="9" fill="#fff1dc"/><ellipse cx="22" cy="35" rx="3" ry="3.8" fill="#20304a"/><ellipse cx="36" cy="35" rx="3" ry="3.8" fill="#20304a"/><circle cx="23" cy="33.5" r="1.1" fill="#fff"/><circle cx="37" cy="33.5" r="1.1" fill="#fff"/><ellipse cx="29" cy="42" rx="3" ry="2.2" fill="#5a2e14"/><path d="M29 44c-1.5 2.5-4 2.5-5 1M29 44c1.5 2.5 4 2.5 5 1" stroke="#20304a" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="27" y="46" width="4" height="4" rx="1" fill="#fff" stroke="#c9cbd6" stroke-width=".8"/><circle cx="15" cy="44" r="3" fill="#ff9cb6" opacity=".55"/><circle cx="43" cy="44" r="3" fill="#ff9cb6" opacity=".55"/>';
+const AN={cat:'고양이',dog:'강아지',bunny:'토끼',squirrel:'다람쥐'},NM={cat:'티미',dog:'복돌이',bunny:'토순이',squirrel:'램지'},KS=Object.keys(A);
 $('defs').insertAdjacentHTML('beforeend',KS.map(k=>`<symbol id="${k}" viewBox="0 0 64 64">${A[k]}</symbol>`).join(''));
 const img={};for(const k of KS){const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128">${A[k]}</svg>`);img[k]=i}
 const ico=(k,st='')=>`<svg style="${st}"><use href="#${k}"/></svg>`;
@@ -216,7 +218,7 @@ let ac=null;
 function tone(f,d=.15,type='sine',v=.15){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const yay=()=>[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle'),i*90));
 
-const names={home:'반짝 놀이터',math:'숫자 놀이',ball:'공 놀이',draw:'그림 놀이',force:'힘 실험실',sudoku:'스도쿠'};
+const names={home:'정원이의 놀이터',math:'숫자 놀이',ball:'공 놀이',draw:'그림 놀이',force:'힘 실험실',sudoku:'스도쿠'};
 let cur='home';
 function go(v){cur=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));$('title').textContent=names[v];$('back').hidden=v==='home';
  if(v==='math'&&!$('ans').children.length)newQ();if(v==='ball')sizeBall();if(v==='draw')sizeDraw();if(v==='force')sizeForce();if(v==='sudoku'&&!sg.length)newS()}
@@ -233,7 +235,7 @@ const small='--s:clamp(30px,8vw,44px)';
 function newQ(){
  busy=false;$('cheer').textContent='';
  const k=pick(KS),k2=pick(KS.filter(x=>x!==k));let html,q,near=[1,2,-1,-2];
- if(mode==='count'){answer=rnd(3,15);q=`${AN[k]}가 몇 마리일까?`;html=many(k,answer)}
+ if(mode==='count'){answer=rnd(3,15);q=`${NM[k]}의 ${AN[k]} 친구들, 몇 마리일까?`;html=many(k,answer)}
  else if(mode==='add'){const a=rnd(2,9),b=rnd(1,9);answer=a+b;q=`${AN[k]} ${a}마리와 ${AN[k2]} ${b}마리, 모두 몇 마리?`;html=many(k,a,0,small)+'<span class="op">+</span>'+many(k2,b,0,small)}
  else if(mode==='sub'){const a=rnd(6,15),b=rnd(1,a-1);answer=a-b;q=`${AN[k]} ${a}마리 중 ${b}마리가 집에 가면 몇 마리 남을까?`;html=many(k,a,b,small)}
  else if(mode==='mul'){const r=rnd(2,5),c=rnd(2,5);answer=r*c;q=`한 줄에 ${c}마리씩 ${r}줄이면 모두 몇 마리? (${c} × ${r})`;html='<div class="rows">'+Array.from({length:r},()=>`<div class="row">${ico(k).repeat(c)}</div>`).join('')+'</div>';near=[c,-c,r,-r,1,-1]}
@@ -246,15 +248,15 @@ function newQ(){
  $('ans').innerHTML=[...set].sort(()=>Math.random()-.5).map(n=>`<button data-n="${n}">${n}</button>`).join('');
 }
 $('ans').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;
- if(+b.dataset.n===answer){busy=true;b.classList.add('ok');$('cheer').innerHTML=ico(pick(KS))+pick(['참 잘했어요!','정답이야!','우와, 최고!','딩동댕!']);yay();addStar();setTimeout(newQ,1300)}
+ if(+b.dataset.n===answer){busy=true;b.classList.add('ok');{const c=pick(KS);$('cheer').innerHTML=ico(c)+NM[c]+': '+pick(['정원이 참 잘했어!','정답이야!','우와, 정원이 최고!','딩동댕!'])};yay();addStar();setTimeout(newQ,1300)}
  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');tone(220,.2,'square',.06);$('cheer').textContent=mode==='big'?'10묶음과 낱개를 따로 세어 볼까?':'천천히 다시 세어 볼까?'}};
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('mode').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));tone(600,.08);newQ()};
 
 /* 힘 실험실: 1초 동안 힘 F로 밀면 a=F/m 로 빨라지고, 그 뒤엔 그 빠르기로 굴러감 */
-const riders=[{k:'bunny',m:1},{k:'cat',m:2},{k:'dog',m:3}],pows=[{f:1,n:'살짝'},{f:2,n:'보통'},{f:3,n:'세게'}];
+const riders=[{k:'squirrel',m:1},{k:'bunny',m:2},{k:'cat',m:3},{k:'dog',m:4}],pows=[{f:1,n:'살짝'},{f:2,n:'보통'},{f:3,n:'세게'}];
 let rd=riders[0],pw=pows[1],run=null,fw=0,fh=0,hist=[];
 const K=4,TRACK=10,PUSH=1;
-$('riders').insertAdjacentHTML('beforeend',riders.map((r,i)=>`<button class="chip${i?'':' sel'}" data-i="${i}">${ico(r.k)}${AN[r.k]} <small>무게 ${r.m}</small></button>`).join(''));
+$('riders').insertAdjacentHTML('beforeend',riders.map((r,i)=>`<button class="chip${i?'':' sel'}" data-i="${i}">${ico(r.k)}${NM[r.k]} <small>무게 ${r.m}</small></button>`).join(''));
 $('pows').insertAdjacentHTML('beforeend',pows.map((p,i)=>`<button class="chip${i===1?' sel':''}" data-i="${i}">${p.n} <small>힘 ${p.f}</small></button>`).join(''));
 const busyF=()=>run&&!run.done;
 $('riders').onclick=e=>{const b=e.target.closest('button');if(!b||busyF())return;rd=riders[b.dataset.i];$('riders').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));reset();tone(600,.08)};
@@ -268,12 +270,12 @@ function stepForce(dt){const r=run;r.t+=dt;r.v=r.a*Math.min(r.t,PUSH);r.x+=r.v*d
  $('fsec').textContent=r.t.toFixed(1)+'초'}
 function finish(r){
  const prev=hist[0],now={k:rd.k,m:rd.m,f:pw.f,t:r.t};hist.unshift(now);hist=hist.slice(0,6);
- let say=`${AN[rd.k]}(무게 ${rd.m})를 힘 ${pw.f}로 밀었더니 10m를 ${r.t.toFixed(1)}초 만에 갔어요.`;
+ let say=`${NM[rd.k]}(무게 ${rd.m})를 힘 ${pw.f}로 밀었더니 10m를 ${r.t.toFixed(1)}초 만에 갔어요.`;
  if(prev){if(prev.m===now.m&&now.f>prev.f)say+=' 더 세게 밀었더니 더 빨리 도착했어요!';else if(prev.m===now.m&&now.f<prev.f)say+=' 살살 밀었더니 더 오래 걸렸어요.';
   else if(prev.f===now.f&&now.m>prev.m)say+=' 더 무거우니까 같은 힘으로 밀어도 천천히 빨라져요.';else if(prev.f===now.f&&now.m<prev.m)say+=' 가벼우니까 같은 힘으로도 쌩 빨라져요!'}
  const acc=+(pw.f/rd.m).toFixed(2);
  $('fexp').innerHTML=`<p></p><p class="law">힘 = 무게 × 빨라지는 정도 (F = m × a): ${pw.f} = ${rd.m} × ${acc}</p>`;$('fexp').firstChild.textContent=say;
- $('flog').innerHTML=hist.map(h=>`<span>${AN[h.k]} 무게${h.m} · 힘${h.f} → ${h.t.toFixed(1)}초</span>`).join('')}
+ $('flog').innerHTML=hist.map(h=>`<span>${NM[h.k]} 무게${h.m} · 힘${h.f} → ${h.t.toFixed(1)}초</span>`).join('')}
 function drawForce(){if(!fw)return;const g=fx.createLinearGradient(0,0,0,fh);g.addColorStop(0,'#bfeaff');g.addColorStop(1,'#eaf8ff');fx.fillStyle=g;fx.fillRect(0,0,fw,fh);
  const L=34,R=fw-40,sc=(R-L)/TRACK,gy=fh-46;
  fx.fillStyle='#ffe7a8';fx.fillRect(0,gy,fw,46);fx.fillStyle='#c99a2e';fx.font='14px Jua,sans-serif';fx.textAlign='center';
@@ -356,7 +358,7 @@ function bad(i){const n=sn,v=sg[i];if(!v)return false;const[br,bc]=boxOf(n),r=Ma
 function drawS(){const sv=ssel>=0?sg[ssel]:0;[...$('sgrid').children].forEach((b,i)=>{b.textContent=sg[i]||'';b.classList.toggle('sel',i===ssel);b.classList.toggle('same',!!sv&&sg[i]===sv&&i!==ssel);b.classList.toggle('bad',!sgiv[i]&&bad(i))})}
 function putS(v){if(sdone||ssel<0||sgiv[ssel])return;sg[ssel]=v;tone(v?500+v*30:300,.08,'triangle');
  if(v&&bad(ssel)){$('smsg').textContent='앗, 같은 숫자가 이미 있어요!';tone(220,.2,'square',.05)}else $('smsg').textContent='';
- drawS();if(sg.every((x,i)=>x&&!bad(i))){sdone=true;const k=pick(KS);$('smsg').innerHTML=ico(k)+'다 풀었어요! 정말 대단해!';yay();const add=sn===4?1:sn===6?2:3;for(let i=0;i<add;i++)addStar()}}
+ drawS();if(sg.every((x,i)=>x&&!bad(i))){sdone=true;const k=pick(KS);$('smsg').innerHTML=ico(k)+NM[k]+': 정원이가 다 풀었어! 정말 대단해!';yay();const add=sn===4?1:sn===6?2:3;for(let i=0;i<add;i++)addStar()}}
 $('sgrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;ssel=+b.dataset.i;drawS();tone(650,.04)};
 $('spad').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='snew'){newS();tone(600,.08);return}
@@ -368,7 +370,7 @@ $('slevel').onclick=e=>{const b=e.target.closest('button');if(!b)return;sl=+b.da
 const cols=['#20304a','#ff4d4d','#ff8a3d','#ffd23f','#5cc96b','#2fb4f0','#9a6cff','#ff5fa2','#8b5a2b','rainbow'];
 let col=cols[1],size=14,hue=0,drawing=null,stamp=null;
 const dc=$('dc'),dx=dc.getContext('2d');
-$('pal').innerHTML=cols.map((c,i)=>`<button class="sw${i===1?' sel':''}${c==='rainbow'?' rainbow':''}" data-c="${c}" aria-label="색" style="${c==='rainbow'?'':'background:'+c}"></button>`).join('')+KS.map(k=>`<button class="stamp" data-st="${k}" aria-label="${AN[k]} 도장">${ico(k)}</button>`).join('');
+$('pal').innerHTML=cols.map((c,i)=>`<button class="sw${i===1?' sel':''}${c==='rainbow'?' rainbow':''}" data-c="${c}" aria-label="색" style="${c==='rainbow'?'':'background:'+c}"></button>`).join('')+KS.map(k=>`<button class="stamp" data-st="${k}" aria-label="${NM[k]} 도장">${ico(k)}</button>`).join('');
 $('dtools').innerHTML=[6,14,30].map(s=>`<button class="size${s===14?' sel':''}" data-s="${s}" aria-label="굵기"><i style="width:${s}px;height:${s}px"></i></button>`).join('')+'<button class="chip" id="eraser">지우개</button><button class="chip" id="dclear">새 종이</button>';
 const selDraw=b=>document.querySelectorAll('#pal .sw,#pal .stamp,#eraser').forEach(x=>x.classList.toggle('sel',x===b));
 $('pal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.st)stamp=b.dataset.st;else{stamp=null;col=b.dataset.c}selDraw(b);tone(700,.06)};
