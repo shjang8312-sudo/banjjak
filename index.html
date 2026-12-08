@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>정원이의 꽃정원 놀이터</title>
-<meta name="claude:search" content="정원이를 위한 꽃정원 놀이 학습 앱입니다. 고양이 티미, 강아지 복돌이, 토끼 토순이, 다람쥐 램지와 함께 세기, 더하기, 빼기, 곱하기, 나누기, 두 자리 셈을 풀고, 공을 떨어뜨려 중력을 보고, 수레를 밀어 힘과 무게와 시간(F=ma)을 실험하고, 동물 도장과 색 붓으로 그림을 그리고, 4×4부터 9×9까지 크기와 난이도를 고르는 스도쿠를 풉니다. 알록달록한 꽃정원 바탕에 크고 둥근 버튼으로 꾸민 유아용 교육 게임입니다.">
+<meta name="claude:search" content="정원이를 위한 꽃정원 놀이 학습 앱입니다. 고양이 티미, 강아지 복돌이, 토끼 토순이, 다람쥐 램지와 함께 세기, 더하기, 빼기, 곱하기, 나누기, 두 자리 셈을 풀고, 공을 떨어뜨려 중력을 보고, 수레를 밀어 힘과 무게와 시간(F=ma)을 실험하고, 동물 도장과 색 붓으로 그림을 그리고, 4×4부터 9×9까지 크기와 난이도를 고르는 스도쿠를 풀고, cm·m·km, g·kg·t, 시속·초속 단위를 퀴즈로 배웁니다. 알록달록한 꽃정원 바탕에 크고 둥근 버튼으로 꾸민 유아용 교육 게임입니다.">
 <meta name="theme-color" content="#6cc957">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -119,6 +119,19 @@ main{flex:1;position:relative;overflow:hidden}
 .pad button.wide{width:auto;padding:0 14px;font-size:19px}
 .smsg{min-height:28px;color:var(--ink);background:var(--card);border-radius:16px;padding:4px 12px;font-size:20px;text-align:center;display:flex;align-items:center;gap:6px;justify-content:center}
 .smsg svg{width:34px;height:34px}
+.gauge{position:relative;width:150px;min-height:64px;border-radius:20px;background:var(--card);overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.16)}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#5cc96b,#ffd23f 55%,#ff4d4d);background-size:150px 100%}
+.gauge b{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-weight:400;font-size:28px;line-height:1}
+.gauge small{font-size:13px;color:#5a6a84}
+.push{-webkit-touch-callout:none;touch-action:none}
+.t6 b{color:#0f7f86}
+#units{padding:0 14px 14px;gap:10px;overflow-y:auto}
+.ucard{background:var(--card);border-radius:20px;padding:10px 12px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.16)}
+.ucard p{margin:6px 0 0;font-size:15px;color:#5a6a84}
+.ladder{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.ladder span{background:var(--sun);border-radius:14px;padding:4px 12px;font-size:clamp(18px,5vw,24px);white-space:nowrap}
+.ladder em{font-style:normal;color:#d0306f;font-size:17px;white-space:nowrap}
+.answers.txt button{font-size:clamp(17px,4.8vw,26px);padding:4px}
 @media (max-height:700px){.tile svg{height:90px}.explain{font-size:15px;padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -153,6 +166,9 @@ main{flex:1;position:relative;overflow:hidden}
     <button class="tile t5" data-go="sudoku">
      <svg viewBox="0 0 220 120"><rect x="56" y="6" width="108" height="108" rx="12" fill="#5b4a9e"/><g fill="#fff"><rect x="60" y="10" width="49" height="49" rx="4"/><rect x="111" y="10" width="49" height="49" rx="4"/><rect x="60" y="61" width="49" height="49" rx="4"/><rect x="111" y="61" width="49" height="49" rx="4"/></g><g stroke="#d9d2f2" stroke-width="2"><path d="M84.5 10v100M135.5 10v100M60 34.5h100M60 85.5h100"/></g><g font-family="Jua" font-size="20" text-anchor="middle"><text x="72" y="30" fill="#20304a">1</text><text x="148" y="30" fill="#20304a">3</text><text x="97" y="81" fill="#2fb4f0">2</text><text x="123" y="106" fill="#20304a">4</text></g><use href="#bunny" x="168" y="56" width="48" height="48"/></svg>
      <b>스도쿠</b><small>줄마다 숫자가 한 번씩</small></button>
+    <button class="tile t6" data-go="units">
+     <svg viewBox="0 0 220 120"><rect x="14" y="70" width="120" height="30" rx="6" fill="#ffd23f"/><g stroke="#8a6a00" stroke-width="2"><path d="M26 70v12M38 70v7M50 70v7M62 70v12M74 70v7M86 70v7M98 70v12M110 70v7M122 70v7"/></g><text x="74" y="96" text-anchor="middle" font-family="Jua" font-size="13" fill="#5a4500">cm · m · km</text><path d="M152 52h46l10 48h-66z" fill="#5b6478"/><circle cx="175" cy="44" r="10" fill="none" stroke="#5b6478" stroke-width="6"/><text x="175" y="88" text-anchor="middle" font-family="Jua" font-size="20" fill="#fff">1kg</text><use href="#squirrel" x="40" y="14" width="54" height="54"/></svg>
+     <b>단위 놀이</b><small>cm·m·km, g·kg·t, 시속·초속</small></button>
    </div>
    <p class="note">광고도 없고, 정보도 모으지 않아요.</p>
   </section>
@@ -169,11 +185,22 @@ main{flex:1;position:relative;overflow:hidden}
 
   <section class="view" id="force">
    <div class="tools" id="riders"><span class="lbl">누가 탈까?</span></div>
-   <div class="tools" id="pows"><span class="lbl">얼마나 세게?</span></div>
+   <div class="tools" id="courses"><span class="lbl">어디서 달릴까?</span></div>
    <div class="stage" id="fstage"><canvas id="fc"></canvas></div>
-   <div class="fbar"><button class="push" id="pushB">밀기!</button><div class="watch"><small>걸린 시간</small><b id="fsec">0.0초</b></div></div>
-   <div class="explain" id="fexp"><p>수레를 1초 동안 밀어요. 결승선(10m)까지 몇 초 걸릴까?</p><p class="law">힘 = 무게 × 빨라지는 정도 (F = m × a)</p></div>
+   <div class="fbar"><button class="push" id="pushB">꾹 눌러 밀기!</button><div class="gauge"><i id="gfill"></i><b><small>힘</small><span id="gnum">0</span></b></div></div>
+   <div class="fbar"><div class="watch"><small>걸린 시간</small><b id="fsec">0.0초</b></div><div class="watch"><small>간 거리</small><b id="fdist">0cm</b></div><div class="watch"><small>빠르기</small><b id="fspd">시속 0km</b></div></div>
+   <div class="explain" id="fexp"><p>밀기 버튼을 꾹 누르고 있으면 힘이 1부터 10까지 커져요. 손을 떼면 그 힘으로 1초 동안 밀어요. 길이 아주 미끄러워서 수레는 계속 굴러가요.</p><p class="law">힘 = 무게 × 빨라지는 정도 (F = m × a)</p></div>
    <div class="log" id="flog"></div>
+  </section>
+
+  <section class="view" id="units">
+   <div class="seg" id="useg"><button data-u="len" class="sel">길이</button><button data-u="wt">무게</button><button data-u="spd">빠르기</button></div>
+   <div class="ucard" id="ucard"></div>
+   <div class="board">
+    <div class="q" id="uq"></div>
+    <div class="cheer" id="ucheer" aria-live="polite"></div>
+    <div class="answers txt" id="uans"></div>
+   </div>
   </section>
 
   <section class="view" id="ball">
@@ -218,10 +245,10 @@ let ac=null;
 function tone(f,d=.15,type='sine',v=.15){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const yay=()=>[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle'),i*90));
 
-const names={home:'정원이의 놀이터',math:'숫자 놀이',ball:'공 놀이',draw:'그림 놀이',force:'힘 실험실',sudoku:'스도쿠'};
+const names={home:'정원이의 놀이터',math:'숫자 놀이',ball:'공 놀이',draw:'그림 놀이',force:'힘 실험실',units:'단위 놀이',sudoku:'스도쿠'};
 let cur='home';
 function go(v){cur=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));$('title').textContent=names[v];$('back').hidden=v==='home';
- if(v==='math'&&!$('ans').children.length)newQ();if(v==='ball')sizeBall();if(v==='draw')sizeDraw();if(v==='force')sizeForce();if(v==='sudoku'&&!sg.length)newS()}
+ if(v==='math'&&!$('ans').children.length)newQ();if(v==='ball')sizeBall();if(v==='draw')sizeDraw();if(v==='force')sizeForce();if(v==='sudoku'&&!sg.length)newS();if(v==='units'&&!$('uans').children.length)newU()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tone(660,.1);go(b.dataset.go)});
 $('back').onclick=()=>{tone(440,.1);go('home')};
 
@@ -252,43 +279,89 @@ $('ans').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;
  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');tone(220,.2,'square',.06);$('cheer').textContent=mode==='big'?'10묶음과 낱개를 따로 세어 볼까?':'천천히 다시 세어 볼까?'}};
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('mode').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));tone(600,.08);newQ()};
 
-/* 힘 실험실: 1초 동안 힘 F로 밀면 a=F/m 로 빨라지고, 그 뒤엔 그 빠르기로 굴러감 */
-const riders=[{k:'squirrel',m:1},{k:'bunny',m:2},{k:'cat',m:3},{k:'dog',m:4}],pows=[{f:1,n:'살짝'},{f:2,n:'보통'},{f:3,n:'세게'}];
-let rd=riders[0],pw=pows[1],run=null,fw=0,fh=0,hist=[];
-const K=4,TRACK=10,PUSH=1;
+/* 힘 실험실: 힘 F(1~10)로 1초 밀면 a=K·F/m 로 빨라지고, 그 뒤엔 미끄러운 길을 같은 빠르기로 굴러감 */
+const riders=[{k:'squirrel',m:1},{k:'bunny',m:2},{k:'cat',m:3},{k:'dog',m:4}];
+const courses=[{n:'방',d:10,step:1,hint:'1m = 100cm'},{n:'운동장',d:100,step:10,hint:'100m = 10000cm'},{n:'동네',d:1000,step:100,hint:'1km = 1000m'}];
+const things=[[.3,'거북이'],[4,'걷는 사람'],[12,'달리는 어린이'],[20,'자전거'],[60,'시내 자동차'],[100,'고속도로 자동차'],[300,'KTX 기차'],[900,'비행기']];
+let rd=riders[0],cs=courses[0],run=null,fw=0,fh=0,hist=[],charge=0,charging=false;
+const K=10,PUSH=1,MAXF=10;
+function fmtD(x){if(x<1)return Math.round(x*100)+'cm';if(x<1000){const m=Math.floor(x),c=Math.round((x-m)*100);return cs.d<=10?(c&&c<100?`${m}m ${c}cm`:Math.round(x)+'m'):Math.round(x)+'m'}
+ const km=Math.floor(x/1000),m=Math.round(x%1000);return m&&m<1000?`${km}km ${m}m`:km+'km'}
+const kmh=v=>Math.round(v*3.6);
+const like=k=>things.reduce((b,t)=>Math.abs(Math.log(k/t[0]))<Math.abs(Math.log(k/b[0]))?t:b)[1];
 $('riders').insertAdjacentHTML('beforeend',riders.map((r,i)=>`<button class="chip${i?'':' sel'}" data-i="${i}">${ico(r.k)}${NM[r.k]} <small>무게 ${r.m}</small></button>`).join(''));
-$('pows').insertAdjacentHTML('beforeend',pows.map((p,i)=>`<button class="chip${i===1?' sel':''}" data-i="${i}">${p.n} <small>힘 ${p.f}</small></button>`).join(''));
+$('courses').insertAdjacentHTML('beforeend',courses.map((c,i)=>`<button class="chip${i?'':' sel'}" data-i="${i}">${c.n} <small>${c.d<1000?c.d+'m':'1km'}</small></button>`).join(''));
 const busyF=()=>run&&!run.done;
 $('riders').onclick=e=>{const b=e.target.closest('button');if(!b||busyF())return;rd=riders[b.dataset.i];$('riders').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));reset();tone(600,.08)};
-$('pows').onclick=e=>{const b=e.target.closest('button');if(!b||busyF())return;pw=pows[b.dataset.i];$('pows').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));reset();tone(600,.08)};
+$('courses').onclick=e=>{const b=e.target.closest('button');if(!b||busyF())return;cs=courses[b.dataset.i];$('courses').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));reset();tone(600,.08)};
 const fc=$('fc'),fx=fc.getContext('2d');
 function sizeForce(){const r=$('fstage').getBoundingClientRect(),d=devicePixelRatio||1;fw=r.width;fh=r.height;fc.width=fw*d;fc.height=fh*d;fx.setTransform(d,0,0,d,0,0);drawForce()}
-function reset(){run=null;$('fsec').textContent='0.0초';drawForce()}
-$('pushB').onclick=()=>{if(busyF())return;run={t:0,x:0,v:0,a:K*pw.f/rd.m,done:false};$('pushB').disabled=true;tone(300,.25,'sawtooth',.07)};
-function stepForce(dt){const r=run;r.t+=dt;r.v=r.a*Math.min(r.t,PUSH);r.x+=r.v*dt;
- if(r.x>=TRACK){r.x=TRACK;r.done=true;$('pushB').disabled=false;yay();addStar();finish(r)}
- $('fsec').textContent=r.t.toFixed(1)+'초'}
+function setGauge(){$('gfill').style.width=charge/MAXF*100+'%';$('gnum').textContent=Math.round(charge)}
+function reset(){run=null;charge=0;setGauge();$('fsec').textContent='0.0초';$('fdist').textContent='0cm';$('fspd').textContent='시속 0km';drawForce()}
+const pushB=$('pushB');
+pushB.oncontextmenu=e=>e.preventDefault();
+pushB.onpointerdown=e=>{if(busyF())return;e.preventDefault();charging=true;charge=0;run=null;try{pushB.setPointerCapture(e.pointerId)}catch(_){}};
+pushB.onpointerup=pushB.onpointercancel=()=>{if(!charging)return;charging=false;startPush(Math.max(1,Math.round(charge)))};
+pushB.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!charging&&!busyF()){e.preventDefault();charging=true;charge=0}};
+pushB.onkeyup=e=>{if(e.key===' '||e.key==='Enter')pushB.onpointerup()};
+function startPush(F){charge=F;setGauge();const a=K*F/rd.m,D=cs.d,d1=a*PUSH*PUSH/2,T=d1>=D?Math.sqrt(2*D/a):PUSH+(D-d1)/(a*PUSH);
+ run={t:0,x:0,v:0,F,a,T,ff:Math.max(1,T/6),done:false};pushB.disabled=true;tone(200+F*30,.3,'sawtooth',.07)}
+function stepForce(dt){const r=run;r.t=Math.min(r.T,r.t+dt*r.ff);r.v=r.a*Math.min(r.t,PUSH);r.x=r.t<=PUSH?r.a*r.t*r.t/2:r.a*PUSH*PUSH/2+r.a*PUSH*(r.t-PUSH);
+ if(r.t>=r.T){r.x=cs.d;r.done=true;pushB.disabled=false;yay();addStar();finish(r)}
+ $('fsec').textContent=r.t.toFixed(1)+'초';$('fdist').textContent=fmtD(r.x);$('fspd').textContent='시속 '+kmh(r.v)+'km'}
 function finish(r){
- const prev=hist[0],now={k:rd.k,m:rd.m,f:pw.f,t:r.t};hist.unshift(now);hist=hist.slice(0,6);
- let say=`${NM[rd.k]}(무게 ${rd.m})를 힘 ${pw.f}로 밀었더니 10m를 ${r.t.toFixed(1)}초 만에 갔어요.`;
- if(prev){if(prev.m===now.m&&now.f>prev.f)say+=' 더 세게 밀었더니 더 빨리 도착했어요!';else if(prev.m===now.m&&now.f<prev.f)say+=' 살살 밀었더니 더 오래 걸렸어요.';
-  else if(prev.f===now.f&&now.m>prev.m)say+=' 더 무거우니까 같은 힘으로 밀어도 천천히 빨라져요.';else if(prev.f===now.f&&now.m<prev.m)say+=' 가벼우니까 같은 힘으로도 쌩 빨라져요!'}
- const acc=+(pw.f/rd.m).toFixed(2);
- $('fexp').innerHTML=`<p></p><p class="law">힘 = 무게 × 빨라지는 정도 (F = m × a): ${pw.f} = ${rd.m} × ${acc}</p>`;$('fexp').firstChild.textContent=say;
- $('flog').innerHTML=hist.map(h=>`<span>${NM[h.k]} 무게${h.m} · 힘${h.f} → ${h.t.toFixed(1)}초</span>`).join('')}
+ const prev=hist[0],now={k:rd.k,m:rd.m,f:r.F,v:r.v,t:r.T,d:cs.d};hist.unshift(now);hist=hist.slice(0,6);
+ let say=`${NM[rd.k]}(무게 ${rd.m})를 힘 ${r.F}로 밀었더니 ${fmtD(cs.d)}를 ${r.T.toFixed(1)}초 만에 갔어요. 빠르기는 1초에 ${+r.v.toFixed(1)}m, 시속 ${kmh(r.v)}km! ${like(kmh(r.v))}만큼 빨라요.`;
+ if(prev){if(prev.m===now.m&&now.f>prev.f)say+=' 더 세게 밀었더니 더 빨라졌어요!';else if(prev.m===now.m&&now.f<prev.f)say+=' 살살 밀었더니 더 느려졌어요.';
+  else if(prev.f===now.f&&now.m>prev.m)say+=' 더 무거우니까 같은 힘으로 밀어도 느려요.';else if(prev.f===now.f&&now.m<prev.m)say+=' 가벼우니까 같은 힘으로도 쌩 빨라요!'}
+ $('fexp').innerHTML=`<p></p><p class="law">힘 = 무게 × 빨라지는 정도: ${r.F} = ${rd.m} × ${+(r.F/rd.m).toFixed(2)}</p>`;$('fexp').firstChild.textContent=say;
+ $('flog').innerHTML=hist.map(h=>`<span>${NM[h.k]} 무게${h.m} · 힘${h.f} → 시속 ${kmh(h.v)}km</span>`).join('')}
 function drawForce(){if(!fw)return;const g=fx.createLinearGradient(0,0,0,fh);g.addColorStop(0,'#bfeaff');g.addColorStop(1,'#eaf8ff');fx.fillStyle=g;fx.fillRect(0,0,fw,fh);
- const L=34,R=fw-40,sc=(R-L)/TRACK,gy=fh-46;
- fx.fillStyle='#ffe7a8';fx.fillRect(0,gy,fw,46);fx.fillStyle='#c99a2e';fx.font='14px Jua,sans-serif';fx.textAlign='center';
- for(let i=0;i<=TRACK;i++){const x=L+i*sc;fx.fillRect(x-1,gy,2,i%5?8:14);if(fw>420||i%2===0)fx.fillText(i+'m',x,gy+32)}
- fx.fillStyle='#20304a';for(let y=10;y<gy;y+=14){fx.fillRect(R-6,y,6,7);fx.fillRect(R,y+7,6,7)}
- const x=L+(run?run.x:0)*sc,s=Math.min(64,fh*.32)*(.8+rd.m*.12),cw=s*1.3,cy=gy-12;
- fx.fillStyle='#ff8a3d';fx.beginPath();fx.rect(x-cw/2,cy-26,cw,22);fx.fill();
+ const L=34,Rr=fw-40,sc=(Rr-L)/cs.d,gy=fh-46,n=cs.d/cs.step;
+ fx.fillStyle='#ffe7a8';fx.fillRect(0,gy,fw,46);fx.fillStyle='#c99a2e';fx.font='13px Jua,sans-serif';fx.textAlign='center';
+ for(let i=0;i<=n*5;i++){const x=L+i*(Rr-L)/(n*5);fx.fillRect(x-.5,gy,1,4)}
+ for(let i=0;i<=n;i++){const x=L+i*cs.step*sc;fx.fillRect(x-1,gy,2,i%5?9:14);if(fw>460||i%2===0||i===n){const v=i*cs.step;fx.fillText(v>=1000?'1km':v+'m',x,gy+32)}}
+ fx.fillStyle='#20304a';for(let y=10;y<gy;y+=14){fx.fillRect(Rr-6,y,6,7);fx.fillRect(Rr,y+7,6,7)}
+ const x=L+(run?run.x:0)*sc,s=Math.min(60,fh*.3)*(.8+rd.m*.1),cw=s*1.3,cy=gy-12;
+ fx.fillStyle='#ff8a3d';fx.fillRect(x-cw/2,cy-26,cw,22);
  fx.fillStyle='#20304a';[-cw/3,cw/3].forEach(o=>{fx.beginPath();fx.arc(x+o,cy+2,9,0,7);fx.fill()});
  if(img[rd.k].complete)fx.drawImage(img[rd.k],x-s/2,cy-24-s,s,s);
  fx.fillStyle='#fff';fx.font='15px Jua,sans-serif';fx.fillText('무게 '+rd.m,x,cy-10);
- if(run&&run.t<=PUSH&&!run.done){const len=16+pw.f*20,ax=x-cw/2-6;fx.fillStyle='#ff5fa2';fx.fillRect(ax-len-14,cy-20,len,10);fx.beginPath();fx.moveTo(ax-14,cy-29);fx.lineTo(ax,cy-15);fx.lineTo(ax-14,cy-1);fx.fill();fx.fillStyle='#d0306f';fx.fillText('힘 '+pw.f,ax-len/2-14,cy-34)}
- fx.textAlign='left';fx.fillStyle='#20304a';fx.font='16px Jua,sans-serif';
- fx.fillText(run?'빠르기: 1초에 '+run.v.toFixed(1)+'m':'결승선까지 10m',12,24)}
+ const F=charging?charge:run&&run.t<=PUSH&&!run.done?run.F:0;
+ if(F>0){const len=10+F*9,ax=x-cw/2-6;fx.fillStyle='#ff5fa2';fx.fillRect(ax-len-14,cy-20,len,10);fx.beginPath();fx.moveTo(ax-14,cy-29);fx.lineTo(ax,cy-15);fx.lineTo(ax-14,cy-1);fx.fill();fx.fillStyle='#d0306f';if(ax-len/2-14>20)fx.fillText('힘 '+Math.round(F),ax-len/2-14,cy-34)}
+ fx.fillStyle='#20304a';fx.font='16px Jua,sans-serif';fx.textAlign='left';
+ fx.fillText(run&&!run.done&&run.ff>1.5?`빨리 감기 ×${Math.round(run.ff)}`:`${cs.n}: 결승선까지 ${cs.d<1000?cs.d+'m':'1km'}`,12,24);
+ fx.textAlign='right';fx.fillStyle='#d0306f';fx.fillText(cs.hint,Rr-12,24)}
+let lastG=0;
+function chargeTick(dt){charge=Math.min(MAXF,charge+dt*5);setGauge();const r=Math.round(charge);if(r!==lastG){lastG=r;tone(300+r*40,.05,'triangle',.06)}drawForce()}
+
+/* 단위 놀이 */
+const U={len:{card:'<div class="ladder"><span>1cm</span><em>×100 →</em><span>1m</span><em>×1000 →</em><span>1km</span></div><p>손톱 폭은 약 1cm, 어른 한 걸음은 약 1m, 걸어서 15분은 약 1km예요.</p>',
+ qs:[()=>{const n=rnd(1,5);return[`${n}m는 몇 cm일까?`,`${n*100}cm`,[`${n*10}cm`,`${n*1000}cm`]]},
+  ()=>{const n=rnd(1,5);return[`${n}km는 몇 m일까?`,`${n*1000}m`,[`${n*100}m`,`${n*10}m`]]},
+  ()=>{const n=rnd(2,9);return[`${n*100}cm는 몇 m일까?`,`${n}m`,[`${n*10}m`,`${n*100}m`]]},
+  ()=>pick([['더 긴 것은?','1m',['90cm','50cm']],['더 긴 것은?','1km',['900m','500m']],['더 짧은 것은?','99cm',['1m','2m']],['더 긴 것은?','2000m',['1km','1500m']]]),
+  ()=>pick([['연필의 길이는?','15cm',['15m','15km']],['교실의 길이는?','10m',['10cm','10km']],['토순이 귀의 길이는?','10cm',['10m','10km']],['걸어서 15분, 학교까지는?','1km',['1cm','1m']],['서울에서 부산까지는?','400km',['400m','400cm']],['손톱의 폭은?','1cm',['1m','1km']]])]},
+ wt:{card:'<div class="ladder"><span>1g</span><em>×1000 →</em><span>1kg</span><em>×1000 →</em><span>1t(톤)</span></div><p>클립 1개는 약 1g, 우유 한 통은 약 1kg, 작은 자동차는 약 1t이에요.</p>',
+ qs:[()=>{const n=rnd(1,5);return[`${n}kg은 몇 g일까?`,`${n*1000}g`,[`${n*100}g`,`${n*10}g`]]},
+  ()=>{const n=rnd(1,5);return[`${n}t(톤)은 몇 kg일까?`,`${n*1000}kg`,[`${n*100}kg`,`${n*10}kg`]]},
+  ()=>{const n=rnd(2,9);return[`${n*1000}g은 몇 kg일까?`,`${n}kg`,[`${n*10}kg`,`${n*100}kg`]]},
+  ()=>{const n=rnd(1,9);return[`${n*100}kg에 몇 kg을 더하면 1t이 될까?`,`${1000-n*100}kg`,[`${10-n}kg`,`${100-n*10}kg`]]},
+  ()=>pick([['더 무거운 것은?','1kg',['900g','500g']],['더 무거운 것은?','1t',['900kg','100kg']],['더 가벼운 것은?','999g',['1kg','2kg']]]),
+  ()=>pick([['사과 한 개의 무게는?','200g',['200kg','200t']],['램지(다람쥐)의 무게는?','500g',['500kg','5t']],['복돌이(강아지)의 무게는?','10kg',['10g','10t']],['코끼리의 무게는?','5t',['5kg','5g']],['자동차의 무게는?','1t',['1g','1kg']],['티미(고양이)의 무게는?','4kg',['4g','4t']]])]},
+ spd:{card:'<div class="ladder"><span>시속 60km</span><em>= 1시간에 60km</em></div><div class="ladder" style="margin-top:6px"><span>초속 1m</span><em>= 1초에 1m = 시속 3.6km</em></div><p>걷는 사람은 시속 4km, 자동차는 시속 60~100km, 로켓은 초속 8km예요.</p>',
+ qs:[()=>{const n=pick([10,20,30,50,60]),h=rnd(2,3);return[`시속 ${n}km로 ${h}시간 가면 몇 km 갈까?`,`${n*h}km`,[`${n+h}km`,`${n*h*10}km`]]},
+  ()=>{const n=pick([2,5,10]),t=pick([10,20,60]);return[`1초에 ${n}m 가면 ${t}초 동안 몇 m 갈까?`,`${n*t}m`,[`${n+t}m`,`${n*t*10}m`]]},
+  ()=>pick([['시속 60km는 무슨 뜻일까?','1시간에 60km',['1초에 60km','1분에 60m']],['초속 1km는 무슨 뜻일까?','1초에 1km',['1시간에 1km','1분에 1m']],['더 빠른 것은?','초속 1km',['시속 100km','시속 10km']]]),
+  ()=>pick([['자전거의 빠르기는?','시속 20km',['초속 20km','시속 2000km']],['KTX 기차의 빠르기는?','시속 300km',['시속 3km','초속 300km']],['걷는 사람의 빠르기는?','시속 4km',['시속 400km','초속 4km']],['우주 로켓의 빠르기는?','초속 8km',['시속 8km','초속 8cm']],['비행기의 빠르기는?','시속 900km',['시속 9km','초속 900km']]])]}};
+let ut='len',ubusy=false;
+function newU(){ubusy=false;$('ucheer').textContent='';$('ucard').innerHTML=U[ut].card;const[q,ok,no]=pick(U[ut].qs)();$('uq').textContent=q;
+ const items=[ok,...no].map((t,i)=>({t,ok:!i})).sort(()=>Math.random()-.5);
+ $('uans').innerHTML=items.map(o=>`<button data-ok="${o.ok?1:0}"></button>`).join('');[...$('uans').children].forEach((b,j)=>b.textContent=items[j].t)}
+$('uans').onclick=e=>{const b=e.target.closest('button');if(!b||ubusy)return;
+ if(b.dataset.ok==='1'){ubusy=true;b.classList.add('ok');const c=pick(KS);$('ucheer').innerHTML=ico(c)+NM[c]+': '+pick(['정원이 참 잘했어!','정답이야!','딩동댕!']);yay();addStar();setTimeout(newU,1400)}
+ else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');tone(220,.2,'square',.06);$('ucheer').textContent='위의 단위 사다리를 다시 볼까?'}};
+$('useg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ut=b.dataset.u;$('useg').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));tone(600,.08);newU()};
 
 /* 공 놀이 */
 const types=[{k:'rubber',n:'고무공',c:'#ff5fa2',r:26,m:1,b:.85,f:1},{k:'bowl',n:'볼링공',c:'#4b3f8f',r:32,m:6,b:.2,f:1},{k:'tennis',n:'테니스공',c:'#c9e83a',r:18,m:.6,b:.7,f:1},{k:'balloon',n:'풍선',c:'#ff8a3d',r:30,m:.15,b:.5,f:-.08}];
@@ -332,7 +405,7 @@ function drawBall(){const sky=bx.createLinearGradient(0,0,0,bh);
 let last=performance.now();
 function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;
  if(cur==='ball'&&bw){for(let i=0;i<4;i++)stepBall(dt/4);drawBall()}
- if(cur==='force'&&busyF()){stepForce(dt);drawForce()}
+ if(cur==='force'){if(charging)chargeTick(dt);else if(busyF()){stepForce(dt);drawForce()}}
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 
