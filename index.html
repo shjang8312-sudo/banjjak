@@ -389,7 +389,7 @@ dc.onpointerup=dc.onpointercancel=()=>drawing=null;
 
 const ro=new ResizeObserver(()=>{if(cur==='ball')sizeBall();if(cur==='draw')sizeDraw();if(cur==='force')sizeForce()});ro.observe(document.querySelector('main'));
 for(const k of KS)img[k].onload=()=>{if(cur==='force')drawForce()};
-if('serviceWorker' in navigator&&location.protocol==='https:'&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 </body>
