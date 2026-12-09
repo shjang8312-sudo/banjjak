@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>정원이의 꽃정원 놀이터</title>
-<meta name="claude:search" content="정원이를 위한 꽃정원 놀이 학습 앱입니다. 고양이 티미, 강아지 복돌이, 토끼 토순이, 다람쥐 램지와 함께 세기, 더하기, 빼기, 곱하기, 나누기, 두 자리 셈을 풀고, 공을 떨어뜨려 중력을 보고, 수레를 밀어 힘과 무게와 시간(F=ma)을 실험하고, 동물 도장과 색 붓으로 그림을 그리고, 4×4부터 9×9까지 크기와 난이도를 고르는 스도쿠를 풀고, cm·m·km, g·kg·t, 시속·초속 단위를 퀴즈로 배웁니다. 알록달록한 꽃정원 바탕에 크고 둥근 버튼으로 꾸민 유아용 교육 게임입니다.">
+<meta name="claude:search" content="정원이를 위한 꽃정원 놀이 학습 앱입니다. 고양이 티미, 강아지 복돌이, 토끼 토순이, 다람쥐 램지와 함께 세기, 더하기, 빼기, 곱하기, 나누기, 두 자리 셈을 풀고, 공을 떨어뜨려 중력을 보고, 수레를 밀어 힘과 무게와 시간(F=ma)을 실험하고, 동물 도장과 색 붓으로 그림을 그리고, 4×4부터 9×9까지 크기와 난이도를 고르는 스도쿠를 풀고, cm·m·km, g·kg·t, 시속·초속 단위를 퀴즈로 배웁니다. 같은 그림 찾기, 다른 그림 찾기, 두더지 잡기, 케이크 꾸미기, 동물 키우기, 미로·블록 밀기·그림 조각 퍼즐, 피아노 놀이도 하·중·상 난이도로 즐깁니다. 알록달록한 꽃정원 바탕에 크고 둥근 버튼으로 꾸민 유아용 교육 게임입니다.">
 <meta name="theme-color" content="#6cc957">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -26,7 +26,7 @@ body{margin:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//ww
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .app{height:100dvh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:68px}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:68px;background:light-dark(#5cbcf0,#1d3a5c);box-shadow:0 4px 0 rgba(0,0,0,.08);margin-bottom:10px}
 header h1{flex:1;margin:0;font-size:clamp(24px,6vw,34px);font-weight:400;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18)}
 .back{width:52px;height:52px;border-radius:50%;background:var(--card);box-shadow:0 4px 0 rgba(0,0,0,.18);display:grid;place-items:center}
 .back[hidden]{display:none}
@@ -263,7 +263,7 @@ function note(f,t,d,w,v){const o=ac.createOscillator(),g=ac.createGain();o.type=
 function sched(){if(!song||!ac)return;const sp=60/song.bpm/2,M=song.m.split(' '),B=song.b.split(' ');
  while(nextT<ac.currentTime+.2){const i=step%M.length;if(M[i]!=='.')note(hz(M[i]),nextT,sp*1.6,song.w,song.w==='square'?.35:.6);
   if(i%4===0)note(hz(B[Math.floor(i/8)%B.length]),nextT,sp*3,'triangle',.55);nextT+=sp;step++}}
-function playSong(v){song=SONGS[v]||SONGS.home;step=0;if(!musOn)return;
+function playSong(v){if(SONGS[v]===null){song=null;if(musG&&ac)musG.gain.setValueAtTime(0,ac.currentTime);return}song=SONGS[v]||SONGS.home;step=0;if(!musOn)return;
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
   if(!musG){musG=ac.createGain();musG.connect(ac.destination)}musG.gain.cancelScheduledValues(ac.currentTime);musG.gain.setValueAtTime(.07,ac.currentTime);
   nextT=ac.currentTime+.08;if(!musTimer)musTimer=setInterval(sched,60)}catch(e){}}
@@ -272,12 +272,12 @@ function setMusIcon(){$('musx').style.display=musOn?'none':''}
 setMusIcon();
 $('mus').onclick=()=>{musOn=!musOn;try{localStorage.setItem('bj-music',musOn?'on':'off')}catch(e){}setMusIcon();if(musOn)playSong(cur);else stopSong()};
 let started=false;
-document.addEventListener('pointerdown',e=>{if(!started){started=true;if(musOn)playSong(cur)}if(e.target.closest('button')&&!e.target.closest('#ans,#uans,#pushB'))tap()},true);
+document.addEventListener('pointerdown',e=>{if(!started){started=true;if(musOn)playSong(cur)}if(e.target.closest('button')&&!e.target.closest('#ans,#uans,#pushB,.keys,.answers,.holes,.mgrid'))tap()},true);
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else ac.resume()});
 
 const names={home:'정원이의 놀이터',math:'숫자 놀이',ball:'공 놀이',draw:'그림 놀이',force:'힘 실험실',units:'단위 놀이',sudoku:'스도쿠'};
 let cur='home';
-function go(v){cur=v;if(started&&musOn)playSong(v);document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));$('title').textContent=names[v];$('back').hidden=v==='home';
+function go(v){cur=v;if(started&&musOn)playSong(v);document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));$('title').textContent=names[v];$('back').hidden=v==='home';window.BJ&&BJ.hooks[v]&&BJ.hooks[v]();
  if(v==='math'&&!$('ans').children.length)newQ();if(v==='ball')sizeBall();if(v==='draw')sizeDraw();if(v==='force')sizeForce();if(v==='sudoku'&&!sg.length)newS();if(v==='units'&&!$('uans').children.length)newU()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go)});
 $('back').onclick=()=>{go('home')};
@@ -492,8 +492,10 @@ dc.onpointerup=dc.onpointercancel=()=>drawing=null;
 
 const ro=new ResizeObserver(()=>{if(cur==='ball')sizeBall();if(cur==='draw')sizeDraw();if(cur==='force')sizeForce()});ro.observe(document.querySelector('main'));
 for(const k of KS)img[k].onload=()=>{if(cur==='force')drawForce()};
+window.BJ={$,tone,yay,wrong,addStar,pick,rnd,ico,KS,NM,AN,A,img,SONGS,names,go,hooks:{},get cur(){return cur}};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 }
 </script>
+<script src="games.js"></script>
 </body>
 </html>
