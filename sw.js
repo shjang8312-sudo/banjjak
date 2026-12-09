@@ -1,5 +1,5 @@
 // 인터넷이 되면 항상 새 버전을 먼저 받고, 안 되면 저장해 둔 버전으로 열어요.
-const C='bj-v6',F=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
+const C='bj-v7',F=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;

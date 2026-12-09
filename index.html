@@ -145,6 +145,7 @@ main{flex:1;position:relative;overflow:hidden}
  <header>
   <button class="back" id="back" hidden aria-label="처음으로"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" stroke="#20304a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <h1 id="title">정원이의 놀이터</h1>
+  <button class="back" id="mus" aria-label="음악 켜기/끄기"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" stroke="#20304a" stroke-width="2.4" fill="none" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="#ff5fa2"/><circle cx="17.5" cy="16" r="3" fill="#ff5fa2"/><path id="musx" d="M3 3l18 18" stroke="#e0303a" stroke-width="3" stroke-linecap="round" style="display:none"/></svg></button>
   <div class="stars" aria-label="모은 별"><svg width="34" height="34"><use href="#star"/></svg><span id="starN">0</span></div>
  </header>
  <main>
@@ -243,14 +244,43 @@ $('starN').textContent=stars;
 function addStar(){stars++;$('starN').textContent=stars;try{localStorage.setItem('bj-stars',stars)}catch(e){}}
 let ac=null;
 function tone(f,d=.15,type='sine',v=.15){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-const yay=()=>[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle'),i*90));
+const yay=()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.22,'triangle',.16),i*85));setTimeout(()=>tone(1568,.35,'sine',.08),360)};
+function wrong(){tone(330,.16,'square',.05);setTimeout(()=>tone(220,.28,'square',.05),140)}
+function tap(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(1300,t+.06);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.1)}catch(e){}}
+/* 배경음악: 화면마다 다른 짧은 곡을 반복 (소리 파일 없이 직접 연주) */
+const SONGS={
+ home:{bpm:112,w:'triangle',m:'E5 . G5 . C6 . G5 . A5 . G5 E5 . . D5 . F5 . A5 . F5 . D5 . G5 . F5 . E5 . D5 .',b:'C3 A2 F2 G2'},
+ math:{bpm:120,w:'square',m:'C5 D5 E5 . C5 D5 E5 . E5 F5 G5 . G5 . . . A5 G5 F5 E5 D5 . G4 . C5 . E5 . C5 . . .',b:'C3 C3 G2 C3'},
+ force:{bpm:138,w:'square',m:'G4 G4 . G4 B4 . D5 . D5 D5 . D5 C5 . B4 . A4 A4 . A4 C5 . E5 . D5 . B4 . G4 . . .',b:'G2 G2 D3 G2'},
+ ball:{bpm:126,w:'sine',m:'C5 . E5 G5 . E5 C5 . D5 . F5 A5 . F5 D5 . E5 . G5 C6 . G5 E5 . G5 F5 E5 D5 C5 . . .',b:'C3 D3 C3 G2'},
+ draw:{bpm:84,w:'sine',m:'E5 . . G5 . . A5 . G5 . . E5 . . D5 . C5 . . D5 . . E5 . D5 . . . . . . .',b:'C3 G2 A2 G2'},
+ sudoku:{bpm:92,w:'triangle',m:'A4 . C5 . E5 . C5 . G4 . B4 . D5 . B4 . F4 . A4 . C5 . A4 . E4 . G#4 . B4 . . .',b:'A2 G2 F2 E2'},
+ units:{bpm:118,w:'triangle',m:'F5 . A5 . C6 . A5 . G5 . E5 . C5 . E5 . D5 . F5 . A5 . F5 . E5 G5 C6 . . . . .',b:'F2 C3 D3 C3'}};
+const hz=n=>{const m=/([A-G])(#?)(\d)/.exec(n),k={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0)+12*(+m[3]+1);return 440*2**((k-69)/12)};
+let musOn=true,song=null,step=0,nextT=0,musG=null,musTimer=null;
+try{musOn=localStorage.getItem('bj-music')!=='off'}catch(e){}
+function note(f,t,d,w,v){const o=ac.createOscillator(),g=ac.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(musG);o.start(t);o.stop(t+d+.02)}
+function sched(){if(!song||!ac)return;const sp=60/song.bpm/2,M=song.m.split(' '),B=song.b.split(' ');
+ while(nextT<ac.currentTime+.2){const i=step%M.length;if(M[i]!=='.')note(hz(M[i]),nextT,sp*1.6,song.w,song.w==='square'?.35:.6);
+  if(i%4===0)note(hz(B[Math.floor(i/8)%B.length]),nextT,sp*3,'triangle',.55);nextT+=sp;step++}}
+function playSong(v){song=SONGS[v]||SONGS.home;step=0;if(!musOn)return;
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  if(!musG){musG=ac.createGain();musG.connect(ac.destination)}musG.gain.cancelScheduledValues(ac.currentTime);musG.gain.setValueAtTime(.07,ac.currentTime);
+  nextT=ac.currentTime+.08;if(!musTimer)musTimer=setInterval(sched,60)}catch(e){}}
+function stopSong(){if(musG&&ac)musG.gain.setValueAtTime(0,ac.currentTime);clearInterval(musTimer);musTimer=null}
+function setMusIcon(){$('musx').style.display=musOn?'none':''}
+setMusIcon();
+$('mus').onclick=()=>{musOn=!musOn;try{localStorage.setItem('bj-music',musOn?'on':'off')}catch(e){}setMusIcon();if(musOn)playSong(cur);else stopSong()};
+let started=false;
+document.addEventListener('pointerdown',e=>{if(!started){started=true;if(musOn)playSong(cur)}if(e.target.closest('button')&&!e.target.closest('#ans,#uans,#pushB'))tap()},true);
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else ac.resume()});
 
 const names={home:'정원이의 놀이터',math:'숫자 놀이',ball:'공 놀이',draw:'그림 놀이',force:'힘 실험실',units:'단위 놀이',sudoku:'스도쿠'};
 let cur='home';
-function go(v){cur=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));$('title').textContent=names[v];$('back').hidden=v==='home';
+function go(v){cur=v;if(started&&musOn)playSong(v);document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));$('title').textContent=names[v];$('back').hidden=v==='home';
  if(v==='math'&&!$('ans').children.length)newQ();if(v==='ball')sizeBall();if(v==='draw')sizeDraw();if(v==='force')sizeForce();if(v==='sudoku'&&!sg.length)newS();if(v==='units'&&!$('uans').children.length)newU()}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tone(660,.1);go(b.dataset.go)});
-$('back').onclick=()=>{tone(440,.1);go('home')};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go)});
+$('back').onclick=()=>{go('home')};
 
 /* 숫자 놀이 */
 let mode='count',answer=0,busy=false;
@@ -276,8 +306,8 @@ function newQ(){
 }
 $('ans').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;
  if(+b.dataset.n===answer){busy=true;b.classList.add('ok');{const c=pick(KS);$('cheer').innerHTML=ico(c)+NM[c]+': '+pick(['정원이 참 잘했어!','정답이야!','우와, 정원이 최고!','딩동댕!'])};yay();addStar();setTimeout(newQ,1300)}
- else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');tone(220,.2,'square',.06);$('cheer').textContent=mode==='big'?'10묶음과 낱개를 따로 세어 볼까?':'천천히 다시 세어 볼까?'}};
-$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('mode').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));tone(600,.08);newQ()};
+ else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');wrong();$('cheer').textContent=mode==='big'?'10묶음과 낱개를 따로 세어 볼까?':'천천히 다시 세어 볼까?'}};
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('mode').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));newQ()};
 
 /* 힘 실험실: 힘 F(1~10)로 1초 밀면 a=K·F/m 로 빨라지고, 그 뒤엔 미끄러운 길을 같은 빠르기로 굴러감 */
 const riders=[{k:'squirrel',m:1},{k:'bunny',m:2},{k:'cat',m:3},{k:'dog',m:4}];
@@ -292,8 +322,8 @@ const like=k=>things.reduce((b,t)=>Math.abs(Math.log(k/t[0]))<Math.abs(Math.log(
 $('riders').insertAdjacentHTML('beforeend',riders.map((r,i)=>`<button class="chip${i?'':' sel'}" data-i="${i}">${ico(r.k)}${NM[r.k]} <small>무게 ${r.m}</small></button>`).join(''));
 $('courses').insertAdjacentHTML('beforeend',courses.map((c,i)=>`<button class="chip${i?'':' sel'}" data-i="${i}">${c.n} <small>${c.d<1000?c.d+'m':'1km'}</small></button>`).join(''));
 const busyF=()=>run&&!run.done;
-$('riders').onclick=e=>{const b=e.target.closest('button');if(!b||busyF())return;rd=riders[b.dataset.i];$('riders').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));reset();tone(600,.08)};
-$('courses').onclick=e=>{const b=e.target.closest('button');if(!b||busyF())return;cs=courses[b.dataset.i];$('courses').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));reset();tone(600,.08)};
+$('riders').onclick=e=>{const b=e.target.closest('button');if(!b||busyF())return;rd=riders[b.dataset.i];$('riders').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));reset();};
+$('courses').onclick=e=>{const b=e.target.closest('button');if(!b||busyF())return;cs=courses[b.dataset.i];$('courses').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));reset();};
 const fc=$('fc'),fx=fc.getContext('2d');
 function sizeForce(){const r=$('fstage').getBoundingClientRect(),d=devicePixelRatio||1;fw=r.width;fh=r.height;fc.width=fw*d;fc.height=fh*d;fx.setTransform(d,0,0,d,0,0);drawForce()}
 function setGauge(){$('gfill').style.width=charge/MAXF*100+'%';$('gnum').textContent=Math.round(charge)}
@@ -360,8 +390,8 @@ function newU(){ubusy=false;$('ucheer').textContent='';$('ucard').innerHTML=U[ut
  $('uans').innerHTML=items.map(o=>`<button data-ok="${o.ok?1:0}"></button>`).join('');[...$('uans').children].forEach((b,j)=>b.textContent=items[j].t)}
 $('uans').onclick=e=>{const b=e.target.closest('button');if(!b||ubusy)return;
  if(b.dataset.ok==='1'){ubusy=true;b.classList.add('ok');const c=pick(KS);$('ucheer').innerHTML=ico(c)+NM[c]+': '+pick(['정원이 참 잘했어!','정답이야!','딩동댕!']);yay();addStar();setTimeout(newU,1400)}
- else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');tone(220,.2,'square',.06);$('ucheer').textContent='위의 단위 사다리를 다시 볼까?'}};
-$('useg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ut=b.dataset.u;$('useg').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));tone(600,.08);newU()};
+ else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');wrong();$('ucheer').textContent='위의 단위 사다리를 다시 볼까?'}};
+$('useg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ut=b.dataset.u;$('useg').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));newU()};
 
 /* 공 놀이 */
 const types=[{k:'rubber',n:'고무공',c:'#ff5fa2',r:26,m:1,b:.85,f:1},{k:'bowl',n:'볼링공',c:'#4b3f8f',r:32,m:6,b:.2,f:1},{k:'tennis',n:'테니스공',c:'#c9e83a',r:18,m:.6,b:.7,f:1},{k:'balloon',n:'풍선',c:'#ff8a3d',r:30,m:.15,b:.5,f:-.08}];
@@ -370,8 +400,8 @@ let bt=types[0],gv=gravs[0],balls=[],bw=0,bh=0;
 const bc=$('bc'),bx=bc.getContext('2d');
 $('btype').innerHTML=types.map((t,i)=>`<button class="chip${i?'':' sel'}" data-i="${i}"><span class="dot" style="background:${t.c}"></span>${t.n}</button>`).join('')+'<button class="chip" id="bclear">모두 치우기</button>';
 $('grav').innerHTML=gravs.map((g,i)=>`<button class="chip${i?'':' sel'}" data-i="${i}">${g.n}</button>`).join('');
-$('btype').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bclear'){balls=[];tone(300,.1);return}bt=types[b.dataset.i];$('btype').querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('sel',x===b));tone(600,.08)};
-$('grav').onclick=e=>{const b=e.target.closest('button');if(!b)return;gv=gravs[b.dataset.i];$('grav').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('btip').textContent=gv.tip;tone(500,.08)};
+$('btype').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bclear'){balls=[];return}bt=types[b.dataset.i];$('btype').querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('sel',x===b));};
+$('grav').onclick=e=>{const b=e.target.closest('button');if(!b)return;gv=gravs[b.dataset.i];$('grav').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('btip').textContent=gv.tip;};
 function sizeBall(){const r=$('bstage').getBoundingClientRect(),d=devicePixelRatio||1;bw=r.width;bh=r.height;bc.width=bw*d;bc.height=bh*d;bx.setTransform(d,0,0,d,0,0)}
 let down=null;
 bc.onpointerdown=e=>{const r=bc.getBoundingClientRect();down={x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()};bc.setPointerCapture(e.pointerId)};
@@ -430,15 +460,15 @@ function bad(i){const n=sn,v=sg[i];if(!v)return false;const[br,bc]=boxOf(n),r=Ma
   if(r2===r||c2===c||(Math.floor(r2/br)===Math.floor(r/br)&&Math.floor(c2/bc)===Math.floor(c/bc)))return true}return false}
 function drawS(){const sv=ssel>=0?sg[ssel]:0;[...$('sgrid').children].forEach((b,i)=>{b.textContent=sg[i]||'';b.classList.toggle('sel',i===ssel);b.classList.toggle('same',!!sv&&sg[i]===sv&&i!==ssel);b.classList.toggle('bad',!sgiv[i]&&bad(i))})}
 function putS(v){if(sdone||ssel<0||sgiv[ssel])return;sg[ssel]=v;tone(v?500+v*30:300,.08,'triangle');
- if(v&&bad(ssel)){$('smsg').textContent='앗, 같은 숫자가 이미 있어요!';tone(220,.2,'square',.05)}else $('smsg').textContent='';
+ if(v&&bad(ssel)){$('smsg').textContent='앗, 같은 숫자가 이미 있어요!';wrong();}else $('smsg').textContent='';
  drawS();if(sg.every((x,i)=>x&&!bad(i))){sdone=true;const k=pick(KS);$('smsg').innerHTML=ico(k)+NM[k]+': 정원이가 다 풀었어! 정말 대단해!';yay();const add=sn===4?1:sn===6?2:3;for(let i=0;i<add;i++)addStar()}}
-$('sgrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;ssel=+b.dataset.i;drawS();tone(650,.04)};
+$('sgrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;ssel=+b.dataset.i;drawS();};
 $('spad').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='snew'){newS();tone(600,.08);return}
+ if(b.id==='snew'){newS();return}
  if(b.id==='shint'){if(sdone)return;const sol=b.dataset.sol.split(',').map(Number);let i=ssel>=0&&!sgiv[ssel]&&sg[ssel]!==sol[ssel]?ssel:sg.findIndex((x,j)=>x!==sol[j]);if(i<0)return;ssel=i;putS(sol[i]);return}
  putS(+b.dataset.v)};
-$('ssize').onclick=e=>{const b=e.target.closest('button');if(!b)return;sn=+b.dataset.n;$('ssize').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));newS();tone(600,.08)};
-$('slevel').onclick=e=>{const b=e.target.closest('button');if(!b)return;sl=+b.dataset.l;$('slevel').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));newS();tone(600,.08)};
+$('ssize').onclick=e=>{const b=e.target.closest('button');if(!b)return;sn=+b.dataset.n;$('ssize').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));newS();};
+$('slevel').onclick=e=>{const b=e.target.closest('button');if(!b)return;sl=+b.dataset.l;$('slevel').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));newS();};
 /* 그림 놀이 */
 const cols=['#20304a','#ff4d4d','#ff8a3d','#ffd23f','#5cc96b','#2fb4f0','#9a6cff','#ff5fa2','#8b5a2b','rainbow'];
 let col=cols[1],size=14,hue=0,drawing=null,stamp=null;
@@ -446,11 +476,11 @@ const dc=$('dc'),dx=dc.getContext('2d');
 $('pal').innerHTML=cols.map((c,i)=>`<button class="sw${i===1?' sel':''}${c==='rainbow'?' rainbow':''}" data-c="${c}" aria-label="색" style="${c==='rainbow'?'':'background:'+c}"></button>`).join('')+KS.map(k=>`<button class="stamp" data-st="${k}" aria-label="${NM[k]} 도장">${ico(k)}</button>`).join('');
 $('dtools').innerHTML=[6,14,30].map(s=>`<button class="size${s===14?' sel':''}" data-s="${s}" aria-label="굵기"><i style="width:${s}px;height:${s}px"></i></button>`).join('')+'<button class="chip" id="eraser">지우개</button><button class="chip" id="dclear">새 종이</button>';
 const selDraw=b=>document.querySelectorAll('#pal .sw,#pal .stamp,#eraser').forEach(x=>x.classList.toggle('sel',x===b));
-$('pal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.st)stamp=b.dataset.st;else{stamp=null;col=b.dataset.c}selDraw(b);tone(700,.06)};
+$('pal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.st)stamp=b.dataset.st;else{stamp=null;col=b.dataset.c}selDraw(b);};
 $('dtools').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='dclear'){dx.save();dx.setTransform(1,0,0,1,0,0);dx.fillStyle='#fff';dx.fillRect(0,0,dc.width,dc.height);dx.restore();tone(300,.15);return}
+ if(b.id==='dclear'){dx.save();dx.setTransform(1,0,0,1,0,0);dx.fillStyle='#fff';dx.fillRect(0,0,dc.width,dc.height);dx.restore();return}
  if(b.id==='eraser'){col='#ffffff';stamp=null;selDraw(b);return}
- size=+b.dataset.s;$('dtools').querySelectorAll('.size').forEach(x=>x.classList.toggle('sel',x===b));tone(650,.06)};
+ size=+b.dataset.s;$('dtools').querySelectorAll('.size').forEach(x=>x.classList.toggle('sel',x===b));};
 function sizeDraw(){const r=$('dstage').getBoundingClientRect(),d=devicePixelRatio||1,W=Math.round(r.width*d),H=Math.round(r.height*d);if(!W||(dc.width===W&&dc.height===H))return;
  const tmp=document.createElement('canvas');tmp.width=dc.width;tmp.height=dc.height;if(dc.width)tmp.getContext('2d').drawImage(dc,0,0);
  dc.width=W;dc.height=H;dx.fillStyle='#fff';dx.fillRect(0,0,W,H);if(tmp.width)dx.drawImage(tmp,0,0);dx.setTransform(d,0,0,d,0,0)}
