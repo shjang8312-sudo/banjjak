@@ -70,6 +70,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .keys button.hint{outline:5px solid #fff;outline-offset:-5px;animation:pulse .7s infinite alternate}
 @keyframes pulse{to{filter:brightness(1.3)}}
 .songline{font-size:20px;text-align:center;letter-spacing:2px;background:var(--card);border-radius:16px;padding:6px 10px}.songline:empty{display:none}
+@media (max-aspect-ratio:1/1){#sling .stage{flex:none;aspect-ratio:680/590;min-height:0}}
+#sling .tip{top:52px;font-size:15px;color:#20304a}
 .songline .now{color:var(--pink);text-decoration:underline}
 </style>`);
 
@@ -321,4 +323,77 @@ const U=(id,x,y,w,c)=>`<use href="#${id}" x="${x}" y="${y}" width="${w}" height=
    else{listen=false;setTimeout(wrong,250);info.textContent='앗, 다시 들어 볼까?';setTimeout(playSeq,1300)}}
   if(mode===2){const nn=notes().filter(x=>x!=='.');if(si>=nn.length)return;if(i===+nn[si]){si++;showSong();if(si===nn.length)setTimeout(()=>win(info,lv,`${song.n} 완성! 짝짝짝!`),400)}}};
  hooks.piano=()=>{if(!info.textContent)start()}}
+
+/* 8. 구름 새총: 꽃씨 공을 쏘아 블록 위 심술 먹구름을 맞히면 무지개로 바뀌어요 (물리: Matter.js) */
+{const S=addGame('sling','구름 새총','꽃씨 공으로 먹구름을 맞혀요','#2f7fd0',
+ `<rect width="220" height="120" rx="12" fill="#bfeaff"/><rect y="98" width="220" height="22" fill="#7fd36a"/><path d="M38 98V66M38 66l-10-16M38 66l10-16" stroke="#9a6235" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="40" r="9" fill="#ff5fa2"/><path d="M78 36q30-30 70-4" stroke="#ff5fa2" stroke-width="3" stroke-dasharray="4 6" fill="none"/><rect x="150" y="62" width="10" height="36" fill="#d9a066"/><rect x="190" y="62" width="10" height="36" fill="#d9a066"/><rect x="144" y="54" width="62" height="10" fill="#c98b4f"/><g fill="#9aa3b5"><circle cx="165" cy="40" r="11"/><circle cx="180" cy="36" r="13"/><circle cx="192" cy="42" r="9"/></g><path d="M170 40l5 2M183 40l5-2" stroke="#20304a" stroke-width="2" stroke-linecap="round"/>`,
+ {bpm:128,w:'square',m:'G4 . C5 . E5 . G5 . E5 . C5 . D5 . G4 . A4 . D5 . F5 . A5 . G5 F5 E5 D5 C5 . . .',b:'C3 C3 F2 G2'});
+ let W=1000;const H=560,GY=500,AX=150,AY=400,MAXD=110,KV=.165,SEEDC=['#ff5fa2','#ff8a3d','#9a6cff','#2fb4f0'];
+ let lv=0,stage=1,M=null,eng=null,ball=null,targets=[],blocks=[],shots=0,drag=null,flying=0,state='load',t0=0,fx=[],cv,g,sc=1,ox=0,oy=0,raf=0;
+ const info=document.createElement('div');info.className='ginfo';
+ const wrap=document.createElement('div');wrap.className='stage';wrap.style.minHeight='260px';wrap.innerHTML='<canvas></canvas><div class="tip" id="stip"></div>';
+ const acts=document.createElement('div');acts.className='tools';acts.innerHTML='<button class="chip" data-a="retry">다시 하기</button><button class="chip" data-a="next" style="background:var(--sun)">다음 단계</button>';
+ S.append(lvSeg(l=>{lv=l;stage=1;build()}),info,wrap,acts);cv=wrap.firstChild;const stip=wrap.lastChild;g=cv.getContext('2d');
+ function load(cb){if(window.Matter)return cb();info.textContent='준비 중이에요…';const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js';s.crossOrigin='anonymous';s.onload=cb;s.onerror=()=>{info.textContent='처음 한 번은 인터넷이 연결되어 있어야 해요.'};document.head.appendChild(s)}
+ function size(){const r=wrap.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;sc=Math.min(r.width/W,r.height/H);ox=(r.width-W*sc)/2;oy=r.height-H*sc;g.setTransform(d,0,0,d,0,0)}
+ const shotsFor=()=>[5,4,3][lv];
+ function build(){if(!window.Matter)return load(build);M=Matter;{const r=wrap.getBoundingClientRect();W=r.width?Math.round(Math.max(680,Math.min(1000,H*r.width/r.height))):1000}const{Engine,Bodies,Composite,Events}=M;
+  eng=Engine.create({enableSleeping:true});eng.gravity.y=1;
+  const ground=Bodies.rectangle(W/2,GY+40,W*3,80,{isStatic:true,label:'ground',friction:1});
+  blocks=[];targets=[];fx=[];
+  const towers=[[1,1,2],[2,2,2],[2,3,3]][lv][Math.min(2,stage-1)],levels=[[1,1,2],[1,2,2],[2,2,3]][lv][Math.min(2,stage-1)];
+  const stone=lv===2;
+  for(let t=0;t<towers;t++){const cx=W-110-(towers-1-t)*140;let base=GY;
+   for(let l=0;l<levels;l++){const ph=78,pw=18,plw=130;
+    blocks.push(Bodies.rectangle(cx-48,base-ph/2,pw,ph,{label:'block',friction:.9,density:stone&&l===0?.004:.0012,stone:stone&&l===0}));
+    blocks.push(Bodies.rectangle(cx+48,base-ph/2,pw,ph,{label:'block',friction:.9,density:stone&&l===0?.004:.0012,stone:stone&&l===0}));
+    if(lv>0||l===0){if(l===0&&lv>0)targets.push(Bodies.circle(cx,base-22,21,{label:'target',density:.0008,friction:.6}))}
+    blocks.push(Bodies.rectangle(cx,base-ph-9,plw,18,{label:'block',friction:.9,density:.0012}));base-=ph+18}
+   targets.push(Bodies.circle(cx,base-23,22,{label:'target',density:.0008,friction:.6}))}
+  Composite.add(eng.world,[ground,...blocks,...targets]);
+  shots=shotsFor();state='aim';t0=performance.now();newBall();
+  Events.on(eng,'collisionStart',ev=>{if(performance.now()-t0<1200)return;for(const p of ev.pairs){for(const[a,b]of[[p.bodyA,p.bodyB],[p.bodyB,p.bodyA]]){if(a.label!=='target'||a.popped)continue;
+    const rv=Math.hypot(a.velocity.x-b.velocity.x,a.velocity.y-b.velocity.y);if(b.label==='ball'&&rv>1.5||b.label==='block'&&rv>2.6||b.label==='target'&&rv>2.6||b.label==='ground'&&rv>3.2)pop(a)}}});
+  stip.textContent=innerHeight>innerWidth?'휴대폰을 옆으로 눕히면 더 크게 보여요':'';info.textContent=`${NM.squirrel}의 새총! 꽃씨 공을 뒤로 당겼다 놓아요. 먹구름 ${targets.length}개, 공 ${shots}개`;size();loop()}
+ function newBall(){const{Bodies,Composite,Body}=M;if(ball&&!ball.done)Composite.remove(eng.world,ball);
+  ball=Bodies.circle(AX,AY,18,{label:'ball',density:.006,restitution:.35,friction:.4,frictionAir:.004,isStatic:true});ball.col=SEEDC[(shotsFor()-shots)%SEEDC.length];Composite.add(eng.world,ball);flying=0}
+ function pop(t){t.popped=true;M.Composite.remove(eng.world,t);fx.push({x:t.position.x,y:t.position.y,t:0});tone(900,.12,'triangle');setTimeout(()=>tone(1300,.15,'sine',.1),90);
+  if(targets.every(x=>x.popped)&&state!=='win'){state='win';setTimeout(()=>{win(info,lv,`먹구름이 모두 무지개가 됐어! ${stage}단계 성공!`)},500)}}
+ const toW=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-ox)/sc,y:(e.clientY-r.top-oy)/sc}};
+ cv.onpointerdown=e=>{if(state!=='aim'||!ball||!ball.isStatic)return;const p=toW(e);if(Math.hypot(p.x-AX,p.y-AY)>90)return;drag=p;cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(!drag)return;let p=toW(e),dx=p.x-AX,dy=p.y-AY,d=Math.hypot(dx,dy);if(d>MAXD){dx*=MAXD/d;dy*=MAXD/d}M.Body.setPosition(ball,{x:AX+dx,y:AY+dy})};
+ cv.onpointerup=cv.onpointercancel=()=>{if(!drag)return;drag=null;const dx=AX-ball.position.x,dy=AY-ball.position.y;if(Math.hypot(dx,dy)<15){M.Body.setPosition(ball,{x:AX,y:AY});return}
+  M.Body.setStatic(ball,false);ball.sleepThreshold=1e9;M.Sleeping.set(ball,false);M.Body.setVelocity(ball,{x:dx*KV,y:dy*KV});shots--;state='fly';flying=performance.now();tone(300,.12,'sawtooth',.06);setTimeout(()=>tone(700,.1,'sine',.08),60)};
+ function guide(){const dx=AX-ball.position.x,dy=AY-ball.position.y;if(Math.hypot(dx,dy)<15||lv===2)return;let x=ball.position.x,y=ball.position.y,vx=dx*KV,vy=dy*KV;const gg=1*.001*(1000/60)**2,n=lv===0?60:22;
+  g.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<n;i++){for(let k=0;k<3;k++){vy+=gg;vx*=.996;vy*=.996;x+=vx;y+=vy}if(y>GY)break;g.beginPath();g.arc(x,y,4-i/n*2,0,7);g.fill()}}
+ function loop(){cancelAnimationFrame(raf);const step=()=>{if(BJ.cur!=='sling'||!eng){raf=0;return}M.Engine.update(eng,1000/60);
+   for(const t of targets)if(!t.popped&&(t.position.y>GY+30||t.position.x<-50||t.position.x>W+50)&&performance.now()-t0>1200)pop(t);
+   if(state==='fly'){const sp=ball.speed,out=ball.position.x>W+60||ball.position.x<-60,old=performance.now()-flying>7000;
+    if(out||old||(sp<.25&&performance.now()-flying>900)){if(state==='fly'){if(shots>0){state='aim';newBall();info.textContent=`공 ${shots}개 남았어요. 먹구름 ${targets.filter(t=>!t.popped).length}개!`}else{state='lose';setTimeout(()=>{if(state==='lose'){wrong();info.textContent='아깝다! "다시 하기"로 한 번 더 해 볼까?'}},900)}}}}
+   draw();raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+ function draw(){const r=wrap.getBoundingClientRect();g.save();const sky=g.createLinearGradient(0,0,0,r.height);sky.addColorStop(0,'#8fd9ff');sky.addColorStop(1,'#e6f8ff');g.fillStyle=sky;g.fillRect(0,0,r.width,r.height);
+  g.translate(ox,oy);g.scale(sc,sc);
+  g.fillStyle='#a8e48a';g.beginPath();g.ellipse(250,GY+20,380,90,0,Math.PI,0);g.ellipse(800,GY+30,420,110,0,Math.PI,0);g.fill();
+  g.fillStyle='#6cc957';g.fillRect(-500,GY,W+1000,H-GY+10);
+  for(let i=0;i<14;i++){const x=40+i*75,c=['#ff5fa2','#ffd23f','#9a6cff','#fff'][i%4];g.fillStyle=c;for(let a=0;a<5;a++){g.beginPath();g.arc(x+Math.cos(a*1.26)*6,GY+30+Math.sin(a*1.26)*6,5,0,7);g.fill()}g.fillStyle='#ffd23f';g.beginPath();g.arc(x,GY+30,3.5,0,7);g.fill()}
+  /* 새총 뒤쪽 줄 */const bx=ball&&ball.isStatic?ball.position.x:AX,by=ball&&ball.isStatic?ball.position.y:AY;
+  g.strokeStyle='#7a4b20';g.lineWidth=16;g.lineCap='round';g.beginPath();g.moveTo(AX,GY);g.lineTo(AX,AY+40);g.lineTo(AX-26,AY-8);g.moveTo(AX,AY+40);g.lineTo(AX+26,AY-8);g.stroke();
+  g.strokeStyle='#ff5fa2';g.lineWidth=6;g.beginPath();g.moveTo(AX+26,AY-8);g.lineTo(bx,by);g.stroke();
+  if(img.squirrel.complete)g.drawImage(img.squirrel,AX-120,GY-80,80,80);
+  if(state==='aim'&&ball&&ball.isStatic)guide();
+  for(const b of blocks){g.save();g.translate(b.position.x,b.position.y);g.rotate(b.angle);const w=b.bounds.max.x-b.bounds.min.x,h=0;const v=b.vertices,ww=Math.hypot(v[1].x-v[0].x,v[1].y-v[0].y),hh=Math.hypot(v[2].x-v[1].x,v[2].y-v[1].y);
+   g.fillStyle=b.stone?'#a3abbb':'#d9a066';g.fillRect(-ww/2,-hh/2,ww,hh);g.strokeStyle=b.stone?'#7c8496':'#a8743f';g.lineWidth=3;g.strokeRect(-ww/2,-hh/2,ww,hh);
+   if(!b.stone){g.beginPath();g.moveTo(-ww/2+4,-hh/4);g.lineTo(ww/2-4,-hh/4);g.stroke()}g.restore()}
+  for(const t of targets){if(t.popped)continue;const{x,y}=t.position;g.save();g.translate(x,y);g.rotate(t.angle);g.fillStyle='#9aa3b5';[[-12,4,14],[2,-4,17],[14,5,12],[0,8,14]].forEach(([a,b,rr])=>{g.beginPath();g.arc(a,b,rr,0,7);g.fill()});
+   g.strokeStyle='#20304a';g.lineWidth=2.5;g.beginPath();g.moveTo(-10,-2);g.lineTo(-3,1);g.moveTo(10,-2);g.lineTo(3,1);g.stroke();g.beginPath();g.arc(0,12,5,Math.PI+.4,-.4);g.stroke();g.restore()}
+  if(ball){const{x,y}=ball.position;g.save();g.translate(x,y);g.rotate(ball.angle);g.fillStyle=ball.col;g.beginPath();g.arc(0,0,18,0,7);g.fill();g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.arc(-6,-6,5,0,7);g.fill();g.fillStyle='#3fae4f';g.beginPath();g.ellipse(4,-20,8,4,-.5,0,7);g.fill();g.restore()}
+  g.strokeStyle='#ff5fa2';g.lineWidth=6;g.beginPath();g.moveTo(AX-26,AY-8);g.lineTo(bx,by);g.stroke();
+  for(const f of fx){f.t++;const a=Math.max(0,1-f.t/70);if(!a)continue;['#ff4d4d','#ff8a3d','#ffd23f','#5cc96b','#2fb4f0','#9a6cff'].forEach((c,i)=>{g.strokeStyle=c;g.globalAlpha=a;g.lineWidth=5;g.beginPath();g.arc(f.x,f.y-f.t*.6,14+i*5+f.t*.3,Math.PI,0);g.stroke()});g.globalAlpha=1}
+  g.fillStyle='#20304a';g.font='34px Jua,sans-serif';g.textAlign='left';g.fillText(`${stage}단계`,20,48);
+  for(let i=0;i<shots-(state==='aim'?1:0);i++){g.fillStyle=SEEDC[(i+shotsFor()-shots+1)%4];g.beginPath();g.arc(AX-30-i*26,GY+40,10,0,7);g.fill()}
+  g.restore()}
+ acts.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;if(a==='next'){if(state!=='win'){info.textContent='먹구름을 모두 맞혀야 다음 단계로 가요!';wrong();return}stage++}build()};
+ const ro2=new ResizeObserver(()=>{if(BJ.cur==='sling')size()});ro2.observe(wrap);
+ BJ.sl=()=>({state,shots,W,b:ball&&{x:ball.position.x,y:ball.position.y,s:ball.isStatic,sp:ball.speed}});
+ hooks.sling=()=>{size();if(!eng)build();else loop()}}
 }
